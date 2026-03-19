@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移工金融廣告平台</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#F4EFE6;--ink:#18140D;--ink2:#3A3022;--go:#C8A44A;--gob:#E6C268;--godim:rgba(200,164,74,0.12);--s1:#FDFAF3;--s2:#EEE8D8;--bd:rgba(200,164,74,0.18);--bds:rgba(200,164,74,0.35);--mu:#897E6C;--ok:#3A6B4E;--er:#722828;--wa:#74590F;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cr);color:var(--ink);font-family:'Noto Sans TC',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:99;background:rgba(244,239,230,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 1.8rem}
+.lb{width:28px;height:28px;border:1.5px solid var(--go);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.75rem;font-weight:700;color:var(--go)}
+.ln{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;letter-spacing:2.5px;margin-left:.75rem}
+.ln b{color:var(--go);font-weight:600}
+.layout{display:grid;grid-template-columns:340px 1fr;min-height:calc(100vh - 54px)}
+.sb{background:var(--s1);border-right:1px solid var(--bd);padding:1.5rem 1.4rem;overflow-y:auto;display:flex;flex-direction:column;gap:1.4rem}
+.sh{display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem}
+.sn{width:17px;height:17px;border:1px solid var(--go);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.58rem;font-weight:700;color:var(--go);flex-shrink:0}
+.st{font-size:.63rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mu);font-weight:500}
+.rl{height:1px;background:var(--bd)}
+.fl{font-size:.63rem;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:.36rem;font-weight:500;display:block}
+.inp,.sel,.ta{width:100%;background:var(--s2);border:1px solid var(--bds);color:var(--ink);font-family:'Noto Sans TC',sans-serif;font-size:.85rem;padding:.55rem .78rem;outline:none;-webkit-appearance:none;transition:border-color .2s;border-radius:0}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--go);box-shadow:0 0 0 3px var(--godim)}
+.inp.bad{border-color:var(--er)}
+.ta{resize:vertical;min-height:60px;line-height:1.6}
+.sel{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23897E6C' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;padding-right:2rem}
+.ferr{font-size:.63rem;color:var(--er);margin-top:.22rem;display:none}
+.ferr.v{display:block}
+.fld{margin-bottom:.75rem}
+.fld:last-child{margin-bottom:0}
+/* type grid */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:.38rem}
+.tc{border:1px solid var(--bds);padding:.6rem .68rem;cursor:pointer;transition:all .18s;position:relative;background:var(--s2);user-select:none}
+.tc:hover{border-color:var(--go)}
+.tc.on{border-color:var(--go);background:var(--godim)}
+.tc.on::after{content:'✓';position:absolute;top:4px;right:6px;font-size:.58rem;color:var(--go);font-weight:700}
+.tci{font-size:.88rem;margin-bottom:.18rem}
+.tcn{font-size:.72rem;font-weight:600}
+.tcd{font-size:.62rem;color:var(--mu);margin-top:1px}
+/* slider */
+.slto{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.26rem}
+.slv{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--go)}
+.slu{font-size:.62rem;color:var(--mu)}
+input[type=range]{width:100%;height:2px;appearance:none;background:linear-gradient(to right,var(--go) 0%,var(--go) var(--pct,33%),rgba(200,164,74,.2) var(--pct,33%),rgba(200,164,74,.2) 100%);outline:none;cursor:pointer;margin:.32rem 0 .14rem}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--go);border:2px solid var(--s1);box-shadow:0 0 0 1px var(--go)}
+/* LANGUAGE CHIPS — rendered by JS, always in sync */
+#langBox{display:flex;flex-wrap:wrap;gap:.32rem}
+/* generate button */
+.bgen{width:100%;background:var(--ink);color:var(--cr);border:none;padding:.88rem;font-family:'Cormorant Garamond',serif;font-size:.93rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:color .3s;margin-top:.5rem}
+.bgen::before{content:'';position:absolute;inset:0;background:var(--go);transform:translateX(-102%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.bgen:hover::before{transform:translateX(0)}
+.bgen:hover{color:var(--ink)}
+.bgen-inner{position:relative;z-index:1}
+.bgen:disabled{opacity:.5;cursor:not-allowed}
+.bgen:disabled::before{display:none}
+/* main */
+.main{display:flex;flex-direction:column;overflow:hidden}
+.tabs{background:var(--s1);border-bottom:1px solid var(--bd);display:flex;padding:0 2rem}
+.tab{padding:.8rem 1.1rem;font-size:.67rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:1.5px solid transparent;transition:all .2s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--go);border-bottom-color:var(--go)}
+.ebadge{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;font-size:.55rem;font-weight:700;margin-left:4px;background:var(--er);color:#fff;vertical-align:middle}
+.bd{flex:1;overflow-y:auto;padding:2rem 2.2rem}
+/* empty */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;gap:1.3rem;text-align:center;padding:3rem}
+.eico2{width:68px;height:68px;border:1px solid var(--bds);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--mu);position:relative}
+.eico2::before,.eico2::after{content:'';position:absolute;border:1px solid var(--bd)}
+.eico2::before{inset:-5px}.eico2::after{inset:-10px}
+.eh{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ink2)}
+.ep{font-size:.75rem;color:var(--mu);max-width:280px;line-height:1.85}
+/* progress */
+.prog{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;gap:1.2rem;padding:3rem;text-align:center}
+.prog-ico{font-size:2rem;color:var(--go);animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog-h{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ink)}
+.prog-s{font-size:.7rem;color:var(--mu)}
+.prog-steps{width:100%;max-width:290px;display:flex;flex-direction:column;gap:.38rem}
+.pstep{display:flex;align-items:center;gap:.58rem;padding:.4rem .65rem;border:1px solid var(--bd);background:var(--s1);font-size:.72rem;color:var(--mu);transition:all .22s}
+.pstep.on{border-color:var(--go);color:var(--ink);background:var(--godim)}
+.pdot{width:5px;height:5px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0}
+.pstep.on .pdot{background:var(--go);border-color:var(--go);animation:pulse .85s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.6)}}
+.prog-bw{width:100%;max-width:290px;height:2px;background:var(--bd)}
+.prog-b{height:100%;background:linear-gradient(to right,var(--go),var(--gob));transition:width .5s ease}
+/* kpi */
+.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:1.6rem}
+.kpi{background:var(--s1);padding:.9rem 1rem;text-align:center}
+.kv{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;line-height:1;margin-bottom:.2rem}
+.kl{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu)}
+/* lang switch in preview */
+.lsw{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--bds);width:fit-content;margin-bottom:1.35rem}
+.lbtn{padding:.36rem .82rem;font-size:.65rem;letter-spacing:.8px;text-transform:uppercase;color:var(--mu);cursor:pointer;background:var(--s2);border:none;border-right:1px solid var(--bds);font-family:'Noto Sans TC',sans-serif;font-weight:500;transition:all .18s;white-space:nowrap}
+.lbtn:last-child{border-right:none}
+.lbtn:hover{color:var(--ink)}
+.lbtn.on{background:var(--ink);color:var(--gob)}
+/* tone badge */
+.tbadge{font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--go);font-weight:600;margin-bottom:.82rem;opacity:.9}
+/* ad card */
+.adwrap{display:flex;flex-direction:column;gap:1.4rem}
+.fmtlbl{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-bottom:.78rem;display:flex;align-items:center;gap:.44rem}
+.fmtlbl::before,.fmtlbl::after{content:'';flex:1;height:1px;background:var(--bd)}
+.adcard{width:100%;max-width:490px;margin:0 auto;position:relative;overflow:hidden;box-shadow:0 20px 70px rgba(20,16,8,0.18)}
+.cgl{position:absolute;inset:0;pointer-events:none;z-index:0}
+.co{position:absolute;width:18px;height:18px;border-style:solid}
+.co.tl{top:12px;left:12px;border-width:1px 0 0 1px}
+.co.tr{top:12px;right:12px;border-width:1px 1px 0 0}
+.co.bl{bottom:12px;left:12px;border-width:0 0 1px 1px}
+.co.br{bottom:12px;right:12px;border-width:0 1px 1px 0}
+.adb{padding:2rem 2rem 1.5rem;position:relative;z-index:1}
+.adey{display:flex;align-items:center;gap:.4rem;margin-bottom:1.3rem}
+.adel{height:1px;width:22px}
+.adet{font-size:.56rem;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.adh{font-family:'Cormorant Garamond',serif;font-size:1.95rem;font-weight:700;color:#fff;line-height:1.18;margin-bottom:.42rem}
+.adh em{font-style:normal}
+.adsb{font-size:.74rem;color:rgba(255,255,255,.48);line-height:1.75;margin-bottom:1.45rem;font-weight:300}
+.addv{height:1px;margin-bottom:1.2rem}
+.adft2{display:flex;flex-direction:column;gap:.46rem;margin-bottom:1.45rem}
+.aff{display:flex;align-items:flex-start;gap:.58rem;font-size:.74rem;color:rgba(255,255,255,.68);line-height:1.5}
+.afd{width:4px;height:4px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.aamt{display:flex;align-items:flex-end;justify-content:space-between;padding:1rem 1.25rem;margin-bottom:1.35rem}
+.aal{font-size:.56rem;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:.18rem}
+.aav{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;line-height:1}
+.aac{font-size:.82rem;font-weight:400;margin-right:2px}
+.aas{font-size:.76rem;font-weight:600;color:rgba(255,255,255,.72)}
+.acrow{display:flex;gap:.52rem}
+.acta{flex:1;border:none;padding:.82rem 1rem;font-family:'Cormorant Garamond',serif;font-size:.88rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:filter .2s}
+.acta:hover{filter:brightness(1.1)}
+.aph{padding:.82rem .92rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.46);font-size:.69rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;white-space:nowrap;transition:all .2s}
+.aph:hover{color:rgba(255,255,255,.8)}
+.adfoot{padding:.7rem 2rem;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.afb{font-family:'Cormorant Garamond',serif;font-size:.68rem;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.2);text-transform:uppercase}
+.aflt{display:flex;gap:.24rem}
+.aft{font-size:.55rem;padding:2px 4px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.2)}
+/* actions */
+.arow{display:flex;gap:.58rem;flex-wrap:wrap;margin-top:1rem}
+.btn{padding:.48rem 1rem;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;font-family:'Noto Sans TC',sans-serif;font-weight:500;cursor:pointer;transition:all .18s;border:1px solid var(--bds);background:transparent;color:var(--mu)}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--cr);border-color:var(--ink)}
+.btn.p:hover{background:var(--ink2)}
+.btn.g{border-color:var(--go);color:var(--go)}
+.btn.g:hover{background:var(--godim)}
+/* copy */
+.clist{display:flex;flex-direction:column;gap:1.2rem}
+.cblk{border:1px solid var(--bd);background:var(--s1);padding:1.15rem;display:flex;flex-direction:column;gap:.58rem}
+.cbh{display:flex;align-items:center;justify-content:space-between}
+.cbl{font-family:'Cormorant Garamond',serif;font-size:.88rem;font-weight:700;color:var(--go)}
+.cbf{font-size:1.1rem}
+.ct{font-size:.77rem;line-height:1.9;color:var(--ink2);white-space:pre-wrap;min-height:90px;border:1px dashed transparent;padding:2px;outline:none;transition:border-color .2s}
+.ct:focus{border-color:var(--go);padding:.3rem}
+.cba{display:flex;gap:.38rem;flex-wrap:wrap}
+/* errors */
+.esec{border:1px solid var(--bd);background:var(--s1);margin-bottom:.85rem;overflow:hidden}
+.esh{padding:.78rem 1.2rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--s2)}
+.est{font-size:.63rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:.58rem}
+.bdg{display:inline-block;padding:1px 7px;font-size:.58rem;font-weight:700}
+.be{background:var(--er);color:#fff}.bw{background:var(--wa);color:#fff}.bo{background:var(--ok);color:#fff}
+.elist{padding:.52rem;display:flex;flex-direction:column;gap:.38rem}
+.ei{padding:.75rem .85rem;display:flex;align-items:flex-start;gap:.8rem;border-left:2px solid transparent;background:var(--s2);transition:opacity .25s}
+.ei.is-err{border-left-color:var(--er)}.ei.is-warn{border-left-color:var(--wa)}.ei.is-ok{border-left-color:var(--ok)}.ei.done{opacity:.45}
+.eico{font-size:.76rem;flex-shrink:0;margin-top:1px}
+.ebd{flex:1}
+.eti{font-size:.74rem;font-weight:600;margin-bottom:.15rem}
+.ede{font-size:.68rem;color:var(--mu);line-height:1.6}
+.efi{font-size:.65rem;color:var(--ok);margin-top:.18rem;font-style:italic}
+.bfix{padding:3px 9px;background:transparent;border:1px solid var(--ok);color:var(--ok);font-size:.63rem;font-weight:600;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.bfix:hover{background:var(--ok);color:#fff}
+/* toast */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--ink);color:var(--gob);padding:.7rem 1.2rem;font-size:.72rem;letter-spacing:.8px;font-weight:600;font-family:'Cormorant Garamond',serif;z-index:9999;transform:translateY(60px);opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);border-left:2px solid var(--go);pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:up .35s ease forwards}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--bds)}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center">
+    <div class="lb">金</div>
+    <div class="ln">ANS<b>IN</b> · STUDIO</div>
+  </div>
+  <div style="font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--mu)">Migrant Finance · Ad Platform</div>
+</header>
+
+<div class="layout">
+<aside class="sb">
+
+  <!-- AI SETTINGS -->
+  <div style="background:rgba(200,164,74,0.08);border:1px solid var(--bds);padding:.85rem .9rem">
+    <div style="font-size:.63rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--go);margin-bottom:.7rem">🔑 AI 設定</div>
+
+    <div style="font-size:.6rem;color:var(--mu);margin-bottom:.28rem">① Anthropic API Key</div>
+    <input id="keyInp" type="password" placeholder="sk-ant-api03-..."
+      style="width:100%;background:var(--s2);border:1px solid var(--bds);color:var(--ink);font-family:monospace;font-size:.72rem;padding:.45rem .6rem;outline:none;border-radius:0;margin-bottom:.55rem;box-sizing:border-box">
+
+    <div style="font-size:.6rem;color:var(--mu);margin-bottom:.28rem">② Proxy URL（部署後填入）</div>
+    <div style="display:flex;gap:.35rem;margin-bottom:.42rem">
+      <input id="proxyInp" type="text" placeholder="https://xxxx.vercel.app/api/proxy"
+        style="flex:1;background:var(--s2);border:1px solid var(--bds);color:var(--ink);font-family:monospace;font-size:.68rem;padding:.45rem .6rem;outline:none;border-radius:0;min-width:0">
+      <button onclick="saveApiSettings()"
+        style="padding:.45rem .75rem;background:var(--ink);color:var(--cr);border:none;font-size:.67rem;font-family:'Noto Sans TC',sans-serif;font-weight:600;cursor:pointer;white-space:nowrap">
+        儲存
+      </button>
+    </div>
+    <div id="keyStatus" style="font-size:.61rem"><span style="color:var(--mu)">未設定 — 使用本地模板</span></div>
+  </div>
+
+  <div class="rl"></div>
+
+  <div>
+    <div class="sh"><div class="sn">I</div><div class="st">貸款方案</div></div>
+    <div class="tg">
+      <div class="tc on" id="tc-personal" onclick="selType('personal',this)"><div class="tci">🏦</div><div class="tcn">個人信用</div><div class="tcd">一般消費</div></div>
+      <div class="tc" id="tc-emergency" onclick="selType('emergency',this)"><div class="tci">⚡</div><div class="tcn">緊急快貸</div><div class="tcd">急需周轉</div></div>
+      <div class="tc" id="tc-overseas" onclick="selType('overseas',this)"><div class="tci">✈️</div><div class="tcn">回鄉匯款</div><div class="tcd">跨境資金</div></div>
+      <div class="tc" id="tc-medical" onclick="selType('medical',this)"><div class="tci">🏥</div><div class="tcn">醫療急用</div><div class="tcd">醫療費用</div></div>
+    </div>
+  </div>
+
+  <div class="rl"></div>
+
+  <div>
+    <div class="sh"><div class="sn">II</div><div class="st">方案條件</div></div>
+    <div class="fld">
+      <span class="fl">最高貸款金額</span>
+      <div class="slto"><span class="slv" id="amtVal">NT$ 100,000</span><span class="slu">台幣</span></div>
+      <input type="range" id="amtRange" min="10000" max="300000" step="10000" value="100000"
+        oninput="var v=parseInt(this.value);document.getElementById('amtVal').textContent='NT$ '+v.toLocaleString();this.style.setProperty('--pct',((v-10000)/290000*100).toFixed(1)+'%')">
+    </div>
+    <div class="fld">
+      <span class="fl">核貸速度</span>
+      <select class="sel" id="speedSel">
+        <option value="1hr">1 小時內撥款</option>
+        <option value="same">當日核准撥款</option>
+        <option value="next">次工作日撥款</option>
+      </select>
+    </div>
+    <div class="fld">
+      <span class="fl">還款期限</span>
+      <select class="sel" id="termSel">
+        <option value="12">最長 12 個月</option>
+        <option value="24">最長 24 個月</option>
+        <option value="36">最長 36 個月</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="rl"></div>
+
+  <div>
+    <div class="sh"><div class="sn">III</div><div class="st">目標語言</div></div>
+    <div id="langBox"></div>
+  </div>
+
+  <div class="rl"></div>
+
+  <div>
+    <div class="sh"><div class="sn">IV</div><div class="st">品牌資訊</div></div>
+    <div class="fld">
+      <span class="fl">品牌名稱</span>
+      <input class="inp" id="brandName" value="安薪金融" placeholder="品牌名稱">
+      <div class="ferr" id="errName">請填入品牌名稱</div>
+    </div>
+    <div class="fld">
+      <span class="fl">服務電話</span>
+      <input class="inp" id="brandPhone" value="0800-168-888" placeholder="0800-000-000">
+      <div class="ferr" id="errPhone">請填入有效電話</div>
+    </div>
+    <div class="fld">
+      <span class="fl">廣告標語（選填）</span>
+      <input class="inp" id="tagline" placeholder="例：您的在台財務夥伴">
+    </div>
+    <div class="fld">
+      <span class="fl">補充說明（選填）</span>
+      <textarea class="ta" id="extra" placeholder="例：免擔保人、外籍移工友善..."></textarea>
+    </div>
+  </div>
+
+  <button class="bgen" id="genBtn" onclick="doGen()">
+    <span class="bgen-inner" id="genLbl">✦ &nbsp;生成廣告</span>
+  </button>
+
+</aside>
+
+<main class="main">
+  <div class="tabs">
+    <div class="tab on" id="tab0" onclick="goTab(0,'preview')">廣告預覽</div>
+    <div class="tab" id="tab1" onclick="goTab(1,'copy')">多語文案</div>
+    <div class="tab" id="tab2" onclick="goTab(2,'errors')">排錯報告<span class="ebadge" id="ebadge" style="display:none">0</span></div>
+  </div>
+  <div class="bd" id="bd">
+    <div class="empty">
+      <div class="eico2">◈</div>
+      <div class="eh">尚未生成廣告</div>
+      <div class="ep">設定左側參數後，點擊「生成廣告」即可產出隨機多語言廣告圖文與文案。</div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════
+   STATE — single source of truth
+══════════════════════════════════════ */
+var S = {
+  loanType: 'personal',
+  // lang selection: simple boolean map, re-rendered every change
+  langs: { id:true, vi:true, th:false, ph:false, en:false, zh:true },
+  tab: 'preview',
+  previewLang: 'id',
+  result: null   // generated data
+};
+
+var LM = {
+  id:{ flag:'🇮🇩', label:'印尼語',   name:'Indonesia' },
+  vi:{ flag:'🇻🇳', label:'越南語',   name:'Tiếng Việt' },
+  th:{ flag:'🇹🇭', label:'泰語',     name:'ภาษาไทย' },
+  ph:{ flag:'🇵🇭', label:'菲律賓語', name:'Filipino' },
+  en:{ flag:'🇬🇧', label:'英語',     name:'English' },
+  zh:{ flag:'🇹🇼', label:'中文',     name:'繁體中文' }
+};
+
+/* ── render lang chips from S.langs ── */
+function renderChips() {
+  var box = document.getElementById('langBox');
+  var html = '';
+  ['id','vi','th','ph','en','zh'].forEach(function(code) {
+    var m = LM[code];
+    var on = S.langs[code];
+    html += '<button onclick="toggleLang(\''+code+'\')" style="'
+      + 'padding:.28rem .65rem;border:1.5px solid '+(on?'var(--go)':'var(--bds)')+';'
+      + 'font-size:.7rem;background:'+(on?'var(--godim)':'var(--s2)')+';'
+      + 'color:'+(on?'var(--go)':'var(--mu)')+';font-weight:'+(on?'700':'500')+';'
+      + 'cursor:pointer;user-select:none;-webkit-user-select:none;'
+      + 'font-family:\'Noto Sans TC\',sans-serif;transition:all .15s;margin:0 .32rem .32rem 0;display:inline-block">'
+      + m.flag+' '+m.label
+      + '</button>';
+  });
+  box.innerHTML = html;
+}
+
+function toggleLang(code) {
+  var onCount = Object.values(S.langs).filter(Boolean).length;
+  if (S.langs[code] && onCount <= 1) { showToast('至少保留一種語言'); return; }
+  S.langs[code] = !S.langs[code];
+  renderChips();
+setTimeout(updateKeyStatus, 80);
+}
+
+function getActiveLangs() {
+  return ['id','vi','th','ph','en','zh'].filter(function(c){ return S.langs[c]; });
+}
+
+/* init chips */
+renderChips();
+setTimeout(updateKeyStatus, 50);
+
+/* ── Type select ── */
+function selType(val, el) {
+  S.loanType = val;
+  document.querySelectorAll('.tc').forEach(function(c){ c.classList.remove('on'); });
+  el.classList.add('on');
+}
+
+/* ── Tab switch ── */
+function goTab(i, name) {
+  S.tab = name;
+  for (var j=0; j<3; j++) document.getElementById('tab'+j).classList.toggle('on', j===i);
+  if (S.result) renderTab();
+}
+
+function renderTab() {
+  if (S.tab==='preview') showPreview();
+  else if (S.tab==='copy') showCopy();
+  else showErrors();
+}
+
+/* ── Toast ── */
+function showToast(m) {
+  var t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+
+/* ── Validate ── */
+function validate() {
+  var ok = true;
+  var n = document.getElementById('brandName').value.trim();
+  var p = document.getElementById('brandPhone').value.trim();
+  var ni = document.getElementById('brandName'), pi = document.getElementById('brandPhone');
+  var ne = document.getElementById('errName'),   pe = document.getElementById('errPhone');
+  if (!n) { ni.classList.add('bad'); ne.classList.add('v'); ok=false; }
+  else    { ni.classList.remove('bad'); ne.classList.remove('v'); }
+  if (!p || !/^[\d\-\+\(\)\s]{5,20}$/.test(p)) { pi.classList.add('bad'); pe.classList.add('v'); ok=false; }
+  else { pi.classList.remove('bad'); pe.classList.remove('v'); }
+  return ok;
+}
+
+/* ══════════════════════════════════════
+   RANDOM DATA POOLS
+══════════════════════════════════════ */
+var TONES = ['情感故事型','限時促銷型','親切對話型','勇氣賦權型','專業可信型','社群溫暖型','夢想訴求型','問題解決型'];
+var THEMES = [
+  {n:'深金',   bg:'#0F0D08',ac:'#C8A44A',gl:'rgba(200,164,74,0.08)'},
+  {n:'翡翠夜', bg:'#070F0C',ac:'#4CB87A',gl:'rgba(76,184,122,0.08)'},
+  {n:'深海藍', bg:'#070B17',ac:'#5A8EE8',gl:'rgba(90,142,232,0.08)'},
+  {n:'暖土棕', bg:'#110905',ac:'#C27035',gl:'rgba(194,112,53,0.08)'},
+  {n:'紫夜',   bg:'#0A0712',ac:'#9A70CB',gl:'rgba(154,112,203,0.08)'},
+  {n:'鋼藍',   bg:'#070D13',ac:'#48A0B2',gl:'rgba(72,160,178,0.08)'}
+];
+var LAYOUTS = ['standard','reverse','minimal','bold','stats','story'];
+
+function R(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+/* ── Card text per language ── */
+function cardText(lang, tone, brand, amount, speed, term) {
+  var EYES = {
+    id:{'情感故事型':['JAUH DARI RUMAH · ADA KAMI','UNTUK KELUARGA TERCINTA','DUKUNGAN NYATA DARI JAUH'],'限時促銷型':['PROMO TERBATAS · SEGERA!','HARI INI · LANGSUNG CAIR','PENAWARAN EKSKLUSIF TKI'],'親切對話型':['BUTUH DANA? KAMI ADA!','TEMAN TERPERCAYA TKI','SOLUSI TANPA RIBET'],'勇氣賦權型':['BERANI MELANGKAH · KAMI DUKUNG','KEKUATAN TKI · KEUANGAN BEBAS','PEJUANG LAYAK MENDAPAT TERBAIK'],'專業可信型':['LEGAL · AMAN · TERPERCAYA','SOLUSI KEUANGAN RESMI','MITRA KEUANGAN TERPERCAYA'],'社群溫暖型':['SESAMA TKI SALING JAGA','KOMUNITAS TKI TAIWAN','BERSAMA LEBIH KUAT'],'夢想訴求型':['WUJUDKAN IMPIAN KELUARGA','MASA DEPAN LEBIH CERAH','LANGKAH PERTAMA MENUJU MIMPI'],'問題解決型':['BUTUH DANA CEPAT? INI SOLUSINYA','MASALAH KEUANGAN · LANGSUNG SELESAI','DARURAT KEUANGAN? KAMI SIAP']},
+    vi:{'情感故事型':['XA NHÀ · NHƯNG KHÔNG CÔ ĐƠN','VÌ GIA ĐÌNH YÊU THƯƠNG','HỖ TRỢ TỪ XA · THỰC SỰ'],'限時促銷型':['ƯU ĐÃI GIỚI HẠN · NGAY!','HÔM NAY · GIẢI NGÂN LIỀN','ƯU ĐÃI ĐỘC QUYỀN LAO ĐỘNG'],'親切對話型':['CẦN TIỀN? CHÚNG TÔI ĐÂY!','BẠN BÈ ĐÁNG TIN CẬY','GIẢI PHÁP KHÔNG RẮC RỐI'],'勇氣賦權型':['DŨNG CẢM TIẾN LÊN · CHÚNG TÔI ĐỒNG HÀNH','SỨC MẠNH LAO ĐỘNG · TỰ DO TÀI CHÍNH','NGƯỜI MẠNH XỨNG ĐÁNG NHẤT'],'專業可信型':['HỢP PHÁP · AN TOÀN · UY TÍN','GIẢI PHÁP TÀI CHÍNH CHÍNH THỨC','ĐỐI TÁC TÀI CHÍNH ĐÁNG TIN'],'社群溫暖型':['ĐỒNG HƯƠNG GIÚP NHAU','CỘNG ĐỒNG LAO ĐỘNG ĐÀI LOAN','CÙNG NHAU TIẾN XA HƠN'],'夢想訴求型':['HIỆN THỰC HÓA ƯỚC MƠ','TƯƠNG LAI TƯƠI SÁNG HƠN','BƯỚC ĐẦU TIÊN ĐẾN ƯỚC MƠ'],'問題解決型':['CẦN TIỀN GẤP? ĐÂY LÀ GIẢI PHÁP','VẤN ĐỀ TÀI CHÍNH · GIẢI QUYẾT NGAY','KHẨN CẤP? CHÚNG TÔI SẴN SÀNG']},
+    th:{'情感故事型':['ห่างบ้าน · แต่มีเราอยู่เคียงข้าง','เพื่อครอบครัวที่รัก','การสนับสนุนจากไกล · จริงใจ'],'限時促銷型':['โปรจำกัด · รีบด่วน!','วันนี้ · โอนเงินเลย','ข้อเสนอพิเศษแรงงาน'],'親切對話型':['ต้องการเงิน? เรามาแล้ว!','เพื่อนที่ไว้ใจได้','ทางออกไม่ยุ่งยาก'],'勇氣賦權型':['กล้าก้าวไปข้างหน้า · เราหนุน','พลังแรงงาน · อิสรภาพการเงิน','คนแกร่งสมควรได้ดีที่สุด'],'專業可信型':['ถูกกฎหมาย · ปลอดภัย · น่าเชื่อถือ','โซลูชั่นการเงินทางการ','พันธมิตรการเงินที่เชื่อถือได้'],'社群溫暖型':['แรงงานไทยช่วยกัน','ชุมชนแรงงานไต้หวัน','ด้วยกันไปได้ไกลกว่า'],'夢想訴求型':['ทำให้ความฝันเป็นจริง','อนาคตที่สดใสกว่า','ก้าวแรกสู่ความฝัน'],'問題解決型':['ต้องการเงินด่วน? นี่คือทางออก','ปัญหาการเงิน · แก้ได้เลย','ฉุกเฉิน? เราพร้อมช่วย']},
+    ph:{'情感故事型':['MALAYO SA BAHAY · PERO NANDITO KAMI','PARA SA MAHAL SA BUHAY','SUPORTA MULA SA MALAYO · TOTOO'],'限時促銷型':['LIMITADONG PROMO · BILISAN!','NGAYON · AGAD NA ILALABAS','EKSKLUSIBONG ALOK PARA SA OFW'],'親切對話型':['KAILANGAN NG PONDO? NANDITO KAMI!','MAPAGKAKATIWALAANG KAIBIGAN','SOLUSYON NA WALANG ABALA'],'勇氣賦權型':['TAPANG NA SULONG · SUSUPORTAHAN KA NAMIN','LAKAS NG OFW · KALAYAAN SA PERA','KARAPAT-DAPAT KANG PINAKAMAHUSAY'],'專業可信型':['LEGAL · LIGTAS · MAPAGKAKATIWALAAN','OPISYAL NA SOLUSYON PINANSYAL','MAPAGKAKATIWALAANG KASOSYO'],'社群溫暖型':['KABABAYAN NAGTUTULUNGAN','KOMUNIDAD NG OFW TAIWAN','SAMA-SAMA NATING KAYA'],'夢想訴求型':['GAWING TOTOO ANG PANGARAP','MAS MALIWANAG NA KINABUKASAN','UNANG HAKBANG SA PANGARAP'],'問題解決型':['KAILANGAN NG PERA AGAD? ITO ANG SOLUSYON','PROBLEMANG PINANSYAL · RISOLBAHIN AGAD','EMERGENCY? HANDA KAMI']},
+    en:{'情感故事型':['FAR FROM HOME · BUT NOT ALONE','FOR THE FAMILY YOU LOVE','SUPPORT FROM AFAR · FOR REAL'],'限時促銷型':['LIMITED OFFER · ACT NOW!','TODAY · INSTANT DISBURSEMENT','EXCLUSIVE DEAL FOR MIGRANT WORKERS'],'親切對話型':['NEED FUNDS? WE\'RE HERE!','YOUR TRUSTED FINANCIAL FRIEND','SOLUTIONS WITHOUT THE HASSLE'],'勇氣賦權型':['BRAVE STEPS · WE SUPPORT YOU','MIGRANT POWER · FINANCIAL FREEDOM','STRONG PEOPLE DESERVE THE BEST'],'專業可信型':['LICENSED · SAFE · TRUSTED','OFFICIAL FINANCIAL SOLUTION','YOUR TRUSTED FINANCIAL PARTNER'],'社群溫暖型':['MIGRANTS HELPING MIGRANTS','TAIWAN MIGRANT WORKER COMMUNITY','STRONGER TOGETHER'],'夢想訴求型':['MAKE YOUR DREAMS REAL','A BRIGHTER FUTURE AWAITS','YOUR FIRST STEP TO THE DREAM'],'問題解決型':['NEED CASH FAST? HERE\'S THE SOLUTION','FINANCIAL PROBLEMS · SOLVED NOW','EMERGENCY? WE\'RE READY']},
+    zh:{'情感故事型':['離鄉奮鬥 · 有我陪伴','家人是您的力量','遠方的溫暖後盾'],'限時促銷型':['限時專屬優惠','今日申請 · 今日到帳','搶先辦理 · 名額有限'],'親切對話型':['缺錢找我 · 輕鬆解決','像朋友一樣幫您','您問我答 · 秒懂方案'],'勇氣賦權型':['勇敢借 · 大膽夢','移工力量 · 財務自由','您的勇氣 我來撐'],'專業可信型':['合法立案 · 安全透明','值得信賴的金融夥伴','專業認證 · 放心借'],'社群溫暖型':['同鄉互助 · 攜手前進','在台移工的溫暖選擇','社群力量 · 共同前行'],'夢想訴求型':['夢想起飛 · 從現在開始','讓家人的未來更美好','築夢不等待'],'問題解決型':['急用錢？立刻解決','財務壓力 · 秒化解','三步搞定資金困境']}
+  };
+  var H1S = {
+    id:{'情感故事型':['Untuk Keluarga','Kamu Tidak Sendiri','Cinta Tak Jarak','Rumah di Hati'],'限時促銷型':['Cair Sekarang!','Hari Ini Juga','Dana Kilat','Langkah Pertama'],'親切對話型':['Butuh Dana?','Ada Masalah?','Yuk Ngobrol','Cerita Sama Kami'],'勇氣賦權型':['Berani Maju','Kamu Kuat','Percaya Diri','Tegak Berdiri'],'專業可信型':['Aman & Resmi','Pilihan Terpercaya','Profesional','Tanpa Khawatir'],'社群溫暖型':['Bersama Lebih Kuat','Saling Jaga','Komunitas Peduli','Tidak Sendirian'],'夢想訴求型':['Impian Dimulai','Masa Depan Cerah','Wujudkan Mimpi','Langkah Nyata'],'問題解決型':['Solusi Cepat','Masalah Teratasi','Tanggap Darurat','Siap Membantu']},
+    vi:{'情感故事型':['Vì Gia Đình','Bạn Không Cô Đơn','Tình Không Khoảng Cách','Nhà Trong Tim'],'限時促銷型':['Giải Ngân Ngay!','Hôm Nay Luôn','Tiền Nhanh','Bước Đầu Tiên'],'親切對話型':['Cần Tiền?','Có Khó Khăn?','Nói Chuyện Nào','Chia Sẻ Cùng Mình'],'勇氣賦權型':['Dũng Cảm Tiến','Bạn Mạnh Mẽ','Tin Vào Bản Thân','Đứng Vững'],'專業可信型':['An Toàn & Hợp Pháp','Lựa Chọn Uy Tín','Chuyên Nghiệp','Không Lo Lắng'],'社群溫暖型':['Cùng Mạnh Hơn','Đồng Lòng','Cộng Đồng Quan Tâm','Không Một Mình'],'夢想訴求型':['Ước Mơ Bắt Đầu','Tương Lai Tươi Sáng','Hiện Thực Hóa','Bước Thực Tế'],'問題解決型':['Giải Pháp Nhanh','Vấn Đề Giải Quyết','Ứng Phó Khẩn','Sẵn Sàng Giúp']},
+    th:{'情感故事型':['เพื่อครอบครัว','คุณไม่โดดเดี่ยว','รักไม่มีระยะทาง','บ้านในใจ'],'限時促銷型':['โอนเงินเดี๋ยวนี้!','วันนี้เลย','เงินด่วน','ก้าวแรก'],'親切對話型':['ต้องการเงิน?','มีปัญหา?','คุยกันได้เลย','เล่าให้ฟัง'],'勇氣賦權型':['กล้าก้าวหน้า','คุณแข็งแกร่ง','เชื่อมั่นตัวเอง','ยืนหยัด'],'專業可信型':['ปลอดภัย & ถูกกฎ','ตัวเลือกน่าเชื่อถือ','มืออาชีพ','ไม่ต้องกังวล'],'社群溫暖型':['ด้วยกันแข็งแกร่งกว่า','ช่วยเหลือกัน','ชุมชนใส่ใจ','ไม่โดดเดี่ยว'],'夢想訴求型':['ความฝันเริ่มแล้ว','อนาคตสดใส','ทำให้เป็นจริง','ก้าวจริง'],'問題解決型':['แก้ปัญหาเร็ว','ปัญหาจัดการได้','รับมือฉุกเฉิน','พร้อมช่วย']},
+    ph:{'情感故事型':['Para sa Pamilya','Hindi Ka Nag-iisa','Pagmamahal Walang Agwat','Tahanan sa Puso'],'限時促銷型':['Ilabas Na Ngayon!','Ngayon Mismo','Mabilis Na Pondo','Unang Hakbang'],'親切對話型':['Kailangan ng Pera?','May Problema?','Mag-usap Tayo','Ibahagi sa Amin'],'勇氣賦權型':['Tapang Sulong','Malakas Ka','Maniwala Sa Sarili','Tatag at Lakas'],'專業可信型':['Ligtas & Legal','Mapagkakatiwalaang Pagpipilian','Propesyonal','Walang Pag-aalala'],'社群溫暖型':['Magkasama Mas Malakas','Tulung-tulong','Nagmamalasakit ang Komunidad','Hindi Nag-iisa'],'夢想訴求型':['Nagsisimula Na ang Pangarap','Mas Maliwanag na Bukas','Gawing Totoo','Tunay na Hakbang'],'問題解決型':['Mabilis na Solusyon','Naayos na Problema','Emergency Response','Handa Kaming Tumulong']},
+    en:{'情感故事型':['For Your Family','You\'re Not Alone','Love Across Miles','Home in Your Heart'],'限時促銷型':['Get Funded Now!','Today Only','Fast Cash','First Step'],'親切對話型':['Need Funds?','Any Struggles?','Let\'s Talk','Tell Us More'],'勇氣賦權型':['Brave Steps Forward','You Are Strong','Believe in Yourself','Stand Tall'],'專業可信型':['Safe & Licensed','Trusted Choice','Professional','Peace of Mind'],'社群溫暖型':['Stronger Together','We Support Each Other','A Caring Community','Not Alone'],'夢想訴求型':['Dreams Start Here','Brighter Future','Make It Real','Real Steps Forward'],'問題解決型':['Fast Solution','Problem Solved','Emergency Ready','Here to Help']},
+    zh:{'情感故事型':['為家人守護','您不孤單','心安才是家','愛，不缺席'],'限時促銷型':['快速到位','今天就領','把握此刻','立刻入帳'],'親切對話型':['缺錢嗎？','有困難嗎？','來聊聊吧','告訴我吧'],'勇氣賦權型':['勇敢前行','您有實力','相信自己','撐起未來'],'專業可信型':['安心借款','信任之選','穩健可靠','放心交給我'],'社群溫暖型':['同行不孤','暖心支援','一起更好','攜手向前'],'夢想訴求型':['夢想出發','未來更好','美好即將','築夢踏實'],'問題解決型':['急需解方','問題解決','立刻搞定','困難化解']}
+  };
+  var H2 = {id:'Pinjaman hingga NT$ '+amount.toLocaleString(),vi:'Vay tối đa NT$ '+amount.toLocaleString(),th:'กู้สูงสุด NT$ '+amount.toLocaleString(),ph:'Hanggang NT$ '+amount.toLocaleString(),en:'Up to NT$ '+amount.toLocaleString(),zh:'最高 NT$ '+amount.toLocaleString()};
+  var SUBS = {
+    id:[brand+' hadir khusus untuk TKI Taiwan. Proses cepat, tanpa kerumitan, dana langsung cair.',brand+' — solusi keuangan dirancang khusus untuk Tenaga Kerja Indonesia di Taiwan.',brand+' memahami perjuangan TKI. Itulah kenapa kami ada untuk kamu, kapanpun kamu butuh.'],
+    vi:[brand+' dành riêng cho lao động Việt Nam tại Đài Loan. Nhanh chóng, đơn giản, giải ngân tức thì.',brand+' — giải pháp tài chính thiết kế đặc biệt cho lao động Việt tại Đài Loan.',brand+' thấu hiểu hành trình của người lao động. Vì vậy chúng tôi luôn ở đây khi bạn cần.'],
+    th:[brand+' มาเป็นพิเศษสำหรับแรงงานไทยในไต้หวัน รวดเร็ว ง่าย โอนเงินทันที',brand+' — โซลูชั่นการเงินออกแบบมาพิเศษสำหรับแรงงานไทยในไต้หวัน',brand+' เข้าใจการเดินทางของแรงงาน นั่นคือเหตุผลที่เราอยู่ที่นี่เสมอ'],
+    ph:[brand+' espesyal para sa OFW sa Taiwan. Mabilis, walang abala, inilalabas agad ang pondo.',brand+' — solusyong pinansyal espesyal na dinisenyo para sa mga OFW sa Taiwan.',brand+' naiintindihan ang paglalakbay ng OFW. Kaya naman nandito kami para sa iyo.'],
+    en:[brand+' is built exclusively for migrant workers in Taiwan. Fast, simple, funds released instantly.',brand+' — a financial solution designed for migrant workers in Taiwan.',brand+' understands the migrant worker\'s journey. That\'s why we\'re here whenever you need us.'],
+    zh:[brand+'為在台移工打造的專屬金融方案，手續簡便，多語言服務全天候。',brand+'——您在台灣最可靠的財務夥伴，讓借款變得簡單、安心。',brand+'深知移工的辛苦，提供最快速、最貼心的金融解方。']
+  };
+  var FEATS = {
+    id:[['Tanpa agunan/penjamin','Proses online mudah','Cicilan hingga '+term+' bulan','CS Bahasa Indonesia','Aman & resmi'],['Nol penjamin','Dokumen minimal','Tenor fleksibel','Layanan 24/7','Terdaftar legal'],['Bebas agunan','Daftar dari HP','Angsuran ringan','Multibahasa','Transparansi penuh']],
+    vi:[['Không cần bảo lãnh','Đăng ký online dễ','Góp đến '+term+' tháng','CS tiếng Việt','An toàn & hợp pháp'],['Không tài sản','Ít giấy tờ','Kỳ hạn linh hoạt','Dịch vụ 24/7','Đăng ký hợp pháp'],['Miễn bảo lãnh','Đăng ký từ điện thoại','Trả góp nhẹ','Đa ngôn ngữ','Minh bạch hoàn toàn']],
+    th:[['ไม่ต้องค้ำประกัน','สมัครออนไลน์ง่าย','ผ่อนถึง '+term+' เดือน','CS ภาษาไทย','ปลอดภัยและถูกกฎ'],['ไม่มีหลักทรัพย์','เอกสารน้อย','ระยะเวลาคล่องตัว','บริการ 24/7','จดทะเบียนถูกกฎ'],['ปลอดจากการค้ำ','สมัครจากมือถือ','ผ่อนเบาๆ','หลายภาษา','โปร่งใสสมบูรณ์']],
+    ph:[['Walang guarantor','Madaling online application','Bayad hanggang '+term+' buwan','CS Filipino','Ligtas at legal'],['Walang collateral','Konting dokumento','Flexible na tenor','Serbisyo 24/7','Nakarehistrong legal'],['Libre sa guarantor','Mag-apply sa phone','Magaan na bayad','Multilingual','Ganap na transparent']],
+    en:[['No guarantor needed','Easy online process','Repay up to '+term+' months','Multilingual CS','Safe & licensed'],['No collateral','Minimal documents','Flexible tenure','24/7 service','Legally registered'],['Guarantor-free','Apply from phone','Light repayments','Multi-language','Fully transparent']],
+    zh:[['免擔保人申辦','線上申請超簡便','最長'+term+'個月還款','多語言客服','合法立案透明'],['無需抵押品','文件最少化','彈性還款方式','全天候服務','安全有保障'],['不需要保人','全程線上辦理','分期'+term+'個月','多族裔語言支援','零隱藏費用']]
+  };
+  var CTAS = {id:R(['Daftar Sekarang','Ajukan Sekarang','Segera Daftar']),vi:R(['Đăng Ký Ngay','Nộp Đơn Ngay','Vay Ngay']),th:R(['สมัครเลย','ยื่นเรื่องเลย','กู้เลย']),ph:R(['Mag-apply Na','Isumite Na','Umutang Na']),en:R(['Apply Now','Get Funded','Submit Now']),zh:R(['立即申請','馬上辦理','今日申請'])};
+  var SPDS = {
+    id:{'1hr':'dalam 1 JAM',same:'hari yang sama',next:'hari kerja berikutnya'},
+    vi:{'1hr':'trong 1 GIỜ',same:'ngay hôm nay',next:'ngày làm việc kế'},
+    th:{'1hr':'ใน 1 ชั่วโมง',same:'วันนี้เลย',next:'วันทำการถัดไป'},
+    ph:{'1hr':'sa 1 ORAS',same:'ngayon din',next:'susunod na araw'},
+    en:{'1hr':'within 1 HOUR',same:'same day',next:'next business day'},
+    zh:{'1hr':'1小時內到帳',same:'當日即入帳',next:'次工作日到帳'}
+  };
+  var L = lang in EYES ? lang : 'zh';
+  return {
+    eyebrow: R((EYES[L][tone]||EYES[L]['專業可信型'])),
+    h1: R(H1S[L][tone]||H1S[L]['專業可信型']),
+    h2: H2[L],
+    sub: R(SUBS[L]),
+    features: R(FEATS[L]),
+    cta: CTAS[L],
+    speed: (SPDS[L]||SPDS.zh)[speed]||SPDS.zh[speed]
+  };
+}
+
+/* ── Post copy per language ── */
+function makeCopy(lang, tone, brand, phone, amount, speed, term, extra, tagline) {
+  var spd = cardText(lang,tone,brand,amount,speed,term).speed;
+  var x = extra ? '\n✨ '+extra : '';
+  var OPENS = {
+    id:{'情感故事型':['Jauh dari keluarga, tapi semangat untuk keluarga tidak pernah padam. 💛','Ribuan kilometer dari rumah — namun cinta untuk keluarga selalu ada. 🙏','Setiap malam kamu tidur memikirkan keluarga di kampung — kami mengerti. 🌙','Pernah nangis diam-diam karena butuh uang tapi malu minta? '+brand+' ada. 💙'],'限時促銷型':['⚡ STOP! Promo spesial hanya untuk TKI Taiwan — baca dulu!','🚨 Jangan lewatkan! Penawaran eksklusif TKI Taiwan berlaku sekarang!','🔥 Promo pinjaman TKI Taiwan — habis cepat, jangan sampai terlewat!','💥 KABAR PANAS: penawaran terbatas untuk TKI Taiwan aktif sekarang!'],'親切對話型':['Hei TKI Taiwan! 👋 Lagi butuh dana? Tenang, ada solusinya!','Bro/Sis TKI, tau nggak ada cara gampang dapat dana cepat? 👀','Hei! Kalau butuh pinjaman mendadak, kamu biasanya gimana? 🤔','Psst TKI Taiwan~ ada info penting nih buat kamu 👂'],'勇氣賦權型':['Kamu meninggalkan kampung halaman demi keluarga. Itu bukan hal kecil. 💪','Setiap tetes keringatmu adalah bukti kekuatanmu. '+brand+' ada untuk mendukungmu.','Kamu sudah berjuang sejauh ini — sekarang saatnya keuanganmu ikut maju.','Orang sekuat kamu layak mendapat dukungan keuangan yang kuat juga. 💪'],'專業可信型':['Informasi resmi untuk seluruh TKI di Taiwan dari '+brand+':',''+brand+' hadir sebagai mitra keuangan terpercaya untuk TKI Taiwan.','Sebelum memutuskan pinjaman, baca fakta penting dari '+brand+' dulu:',''+brand+' — solusi keuangan legal dan terpercaya untuk TKI Taiwan.'],'社群溫暖型':['Sesama TKI, kita saling jaga. Itu yang '+brand+' percaya. 🤝','Komunitas TKI Taiwan yang kuat, karena kita berjalan bersama.','Di negeri orang, '+brand+' adalah teman yang bisa diandalkan. 🫂',''+brand+' lahir dari kebutuhan nyata TKI — oleh komunitas, untuk komunitas.'],'夢想訴求型':['Bayangkan bisa kirim uang pulang lebih banyak bulan ini... 💭 Bisa!','Mimpi punya rumah di kampung? Atau biaya sekolah anak? Mulai dari sini. 🏠','Setiap rupiah yang kamu kirim ke keluarga adalah langkah menuju mimpi itu. 🌟','Kamu bekerja keras bukan hanya untuk hari ini — tapi untuk masa depan. ✨'],'問題解決型':['Tagihan tiba-tiba? Keluarga butuh dana darurat? Ini solusinya:','Ada kebutuhan mendadak yang tidak bisa ditunda? '+brand+' siap membantu.','Masalah keuangan bisa datang kapan saja. Untung ada '+brand+'.','Situasi darurat tidak menunggu. Dan '+brand+' juga tidak menunggu.']},
+    vi:{'情感故事型':['Xa nhà, nhớ gia đình — nhưng bạn không cô đơn. 💛','Hàng nghìn cây số cách xa, nhưng tình yêu thì chẳng có khoảng cách. 🙏','Mỗi đêm bạn nghĩ đến gia đình ở quê — chúng tôi hiểu cảm giác đó. 🌙','Bao giờ bạn cũng lo nghĩ cho gia đình trước bản thân. '+brand+' hiểu. 💙'],'限時促銷型':['⚡ DỪNG LẠI! Ưu đãi đặc biệt chỉ dành cho lao động tại Đài Loan!','🚨 Đừng bỏ lỡ! Chương trình vay độc quyền đang diễn ra ngay!','🔥 Tin nóng: ưu đãi vay tiêu dùng lao động Đài Loan!','💥 THÔNG BÁO KHẨN: ưu đãi giới hạn dành cho lao động Đài Loan!'],'親切對話型':['Ê bạn ơi, đang cần tiền không? Mình có giải pháp hay lắm! 👋','Này, bạn đã biết cách vay tiền nhanh mà không cần bảo lãnh chưa? 👀','Hỏi thật nha — nếu cần tiền gấp, bạn thường làm gì? 🤔','Psst~ có thông tin quan trọng muốn chia sẻ với bạn 👂'],'勇氣賦權型':['Bạn rời xa gia đình để xây dựng tương lai tốt hơn. Đó là dũng cảm. 💪','Mỗi giờ làm việc của bạn là bằng chứng của sức mạnh. '+brand+' ở đây.','Bạn đã cố gắng rất nhiều — giờ là lúc tài chính cũng bứt phá theo.','Người mạnh mẽ như bạn xứng đáng có hỗ trợ tài chính vững chắc. 💪'],'專業可信型':['Thông tin chính thức cho lao động Việt Nam tại Đài Loan từ '+brand+':',''+brand+' — đối tác tài chính uy tín cho lao động Việt tại Đài Loan.','Trước khi quyết định vay, hãy đọc thông tin quan trọng từ '+brand+':',''+brand+' — giải pháp tài chính hợp pháp và đáng tin cậy tại Đài Loan.'],'社群溫暖型':['Đồng hương giúp nhau — đó là triết lý của '+brand+'. 🤝','Cộng đồng lao động Việt Nam tại Đài Loan — chúng ta cùng tiến. 🫂','Ở xứ người, '+brand+' là người bạn đáng tin cậy. ❤️',''+brand+' được sinh ra từ nhu cầu thực của lao động.'],'夢想訴求型':['Tưởng tượng gửi thêm tiền về cho gia đình tháng này... 💭 Hoàn toàn có thể!','Mơ có căn nhà ở quê? Hay học phí cho con? Bắt đầu từ đây. 🏠','Mỗi đồng bạn gửi về là một bước tiến đến ước mơ. 🌟','Bạn làm việc không chỉ cho hôm nay — mà cho tương lai. ✨'],'問題解決型':['Hóa đơn bất ngờ? Gia đình cần tiền gấp? Đây là giải pháp:','Nhu cầu đột xuất không thể chờ? '+brand+' có câu trả lời.','Vấn đề tài chính có thể đến bất cứ lúc nào. May mắn là có '+brand+'.','Tình huống khẩn cấp không đợi ai. Và '+brand+' cũng không đợi để giúp bạn.']},
+    th:{'情感故事型':['ห่างบ้าน คิดถึงลูก คิดถึงพ่อแม่ — แต่คุณไม่ได้โดดเดี่ยว 💛','ระยะทางพันกิโลไม่อาจฉีกรักออกจากใจ 🙏','ทุกคืนที่คิดถึงครอบครัวที่บ้าน — เราเข้าใจความรู้สึกนั้น 🌙','คุณนึกถึงครอบครัวก่อนตัวเองเสมอ '+brand+' เข้าใจดี 💙'],'限時促銷型':['⚡ หยุดก่อน! โปรโมชั่นพิเศษสำหรับแรงงานไทยในไต้หวันเท่านั้น!','🚨 อย่าพลาด! ข้อเสนอสินเชื่อพิเศษกำลังดำเนินอยู่!','🔥 ข่าวด่วน: โปรสินเชื่อแรงงานไต้หวัน — จำกัดจำนวน!','💥 ประกาศสำคัญ: ข้อเสนอพิเศษสำหรับแรงงานไทยในไต้หวัน!'],'親切對話型':['เฮ้ แรงงานไทยในไต้หวัน! ต้องการเงินอยู่ไหม? 👋','รู้ไหม มีวิธีกู้เงินเร็วๆ โดยไม่ต้องมีคนค้ำ? 👀','ถามตรงๆ — ถ้าต้องการเงินด่วน คุณทำยังไง? 🤔 ให้เราแนะนำเลย!','Psst~ มีข้อมูลสำคัญอยากบอกคุณ 👂'],'勇氣賦權型':['คุณทิ้งบ้านเกิดเพื่อสร้างอนาคตที่ดีกว่า นั่นคือความกล้า 💪','ทุกชั่วโมงที่คุณทำงานคือหลักฐานของความแข็งแกร่ง '+brand+' อยู่เคียงข้าง','คุณมาไกลมากแล้ว — ถึงเวลาที่การเงินของคุณก้าวไปด้วย','คนแข็งแกร่งอย่างคุณสมควรได้รับการสนับสนุนทางการเงินที่แข็งแกร่งเช่นกัน 💪'],'專業可信型':['ข้อมูลอย่างเป็นทางการสำหรับแรงงานไทยในไต้หวันจาก '+brand+':',''+brand+' — พันธมิตรทางการเงินที่น่าเชื่อถือสำหรับแรงงานไทย','ก่อนตัดสินใจกู้ที่ไหน อ่านข้อมูลสำคัญจาก '+brand+' ก่อน:',''+brand+' — โซลูชั่นการเงินที่ถูกกฎหมายและน่าเชื่อถือในไต้หวัน'],'社群溫暖型':['เพื่อนช่วยเพื่อน — นั่นคือสิ่งที่ '+brand+' เชื่อ 🤝','ชุมชนแรงงานไทยในไต้หวัน — เราก้าวไปด้วยกัน 🫂','ในแดนไกล '+brand+' คือเพื่อนที่พึ่งพาได้ ❤️',''+brand+' เกิดจากความต้องการจริงของแรงงาน — โดยชุมชน เพื่อชุมชน'],'夢想訴求型':['ลองนึกภาพว่าส่งเงินกลับบ้านได้มากขึ้นเดือนนี้... 💭 ทำได้แน่นอน!','ฝันอยากมีบ้านที่บ้านเกิด? หรือค่าเรียนลูก? เริ่มจากที่นี่เลย 🏠','ทุกบาทที่ส่งกลับบ้านคือก้าวหนึ่งสู่ความฝัน 🌟','คุณทำงานไม่ใช่แค่เพื่อวันนี้ — แต่เพื่ออนาคต ✨'],'問題解決型':['ค่าใช้จ่ายกะทันหัน? ครอบครัวต้องการเงินด่วน? นี่คือทางออก:','มีความต้องการเร่งด่วนที่รอไม่ได้? '+brand+' มีคำตอบ','ปัญหาทางการเงินเกิดขึ้นได้ตลอดเวลา โชคดีที่มี '+brand+' พร้อมช่วย','สถานการณ์ฉุกเฉินไม่รอ และ '+brand+' ก็ไม่รอที่จะช่วยคุณ']},
+    ph:{'情感故事型':['Malayo sa pamilya, pero ang pagmamahal ay walang distansya. 💛','Libo-libong kilometro, pero ang malasakit mo sa pamilya ay hindi kumukupas. 🙏','Bawat gabi na naiisip mo ang pamilya sa probinsya — naiintindihan namin. 🌙','Palagi kang nag-iisip sa pamilya bago ang sarili. Naiintindihan ng '+brand+'. 💙'],'限時促銷型':['⚡ HINTAY! Espesyal na promo para sa OFW sa Taiwan!','🚨 Huwag palampasin! Eksklusibong alok para sa OFW ngayon na!','🔥 Breaking: limitadong alok na pautang para sa OFW Taiwan!','💥 MABILIS NA KUMILOS: espesyal na alok para sa OFW Taiwan!'],'親切對話型':['Hoy OFW Taiwan! 👋 Kulang sa pondo? May solusyon ako!','Alam mo ba na may paraan para mangutang nang mabilis nang walang guarantor? 👀','Tanong lang — kung kailangan ng pera agad, ano ang ginagawa mo? 🤔','Psst~ may importanteng ibig sabihin para sa iyo 👂'],'勇氣賦權型':['Nag-iwan ka ng pamilya para sa mas magandang bukas. Tapang iyon. 💪','Bawat oras ng trabaho mo ay patunay ng iyong lakas. Nandito ang '+brand+'.','Napakaraming nagawa mo na — panahon na para umasenso rin ang pera mo.','Ang taong malakas tulad mo ay karapat-dapat sa malakas na suporta. 💪'],'專業可信型':['Opisyal na impormasyon para sa OFW sa Taiwan mula sa '+brand+':',''+brand+' — pinagkakatiwalaang kasosyo sa pananalapi ng mga OFW sa Taiwan.','Bago magdesisyon kung saan mangutang, basahin muna ang mula sa '+brand+':',''+brand+' — ligal at mapagkakatiwalaang solusyon pinansyal sa Taiwan.'],'社群溫暖型':['Tulong-tulong ang mga kababayan — iyan ang '+brand+'. 🤝','Komunidad ng OFW Taiwan — sama-sama tayong sumusulong. 🫂','Sa ibang bansa, ang '+brand+' ang maaasahang kaibigan mo. ❤️',''+brand+' ay ipinanganak mula sa tunay na pangangailangan ng OFW.'],'夢想訴求型':['Isipin mo na mas marami kang maipadadala sa pamilya ngayong buwan... 💭','Nangangarap ng sariling bahay? O tuition ng anak? Magsimula rito. 🏠','Bawat pisong pinapadala mo ay isang hakbang patungo sa pangarap. 🌟','Hindi ka nagtatrabaho para lang ngayon — para sa kinabukasan. ✨'],'問題解決型':['Biglaang gastos? Pamilya nangangailangan? Ito ang solusyon:','May kagyat na pangangailangan na hindi maantala? '+brand+' ang sagot.','Ang mga problema sa pananalapi ay walang pasabog. Pero nandito ang '+brand+'.','Ang emergency ay hindi naghihintay. At '+brand+' ay laging handa para sa iyo.']},
+    en:{'情感故事型':['Thousands of miles from home — yet your love for family never fades. 💛','You left home to build something better for the people you love. 🙏','Every night thinking of family back home — we understand that feeling. 🌙','You always put your family first. '+brand+' understands that. 💙'],'限時促銷型':['⚡ STOP! This exclusive offer is only for migrant workers in Taiwan!','🚨 Don\'t miss it! Special loan offer for migrant workers is live right now!','🔥 Breaking: limited-time loan deal for Taiwan\'s migrant workforce!','💥 URGENT: limited offer for migrant workers in Taiwan — act fast!'],'親切對話型':['Hey migrant worker in Taiwan! 👋 Short on cash? I\'ve got something for you!','Did you know there\'s a way to borrow fast without a guarantor? 👀','Quick question — when you need emergency funds, what do you usually do? 🤔','Psst~ got something important to share with you 👂'],'勇氣賦權型':['You left home to build a better future. That takes real strength. 💪','Every hour you work is proof of your resilience. '+brand+' is here for you.','You\'ve come so far — it\'s time your finances grew with you.','Someone as strong as you deserves equally strong financial support. 💪'],'專業可信型':['Official financial information for migrant workers in Taiwan from '+brand+':',''+brand+' — your trusted financial partner for migrant workers in Taiwan.','Before deciding where to borrow, read the important facts from '+brand+':',''+brand+' — a legal and reliable financial solution in Taiwan.'],'社群溫暖型':['We help each other — that\'s the spirit of '+brand+'. 🤝','The migrant worker community in Taiwan — stronger together. 🫂','In a foreign land, '+brand+' is the friend you can rely on. ❤️',''+brand+' was born from the real needs of migrant workers.'],'夢想訴求型':['Imagine sending extra money home to your family this month... 💭 It\'s possible!','Dreaming of a home back home? Or school fees for your kids? Start here. 🏠','Every dollar you send home is a step toward your dream. 🌟','You\'re not just working for today — you\'re building tomorrow. ✨'],'問題解決型':['Unexpected bills? Family needs emergency funds? Here\'s the solution:','Got an urgent need that can\'t wait? '+brand+' has the answer.','Financial challenges don\'t give warnings. But '+brand+' is always ready.','Emergencies don\'t wait. And neither does '+brand+' when you need help.']},
+    zh:{'情感故事型':['離家千里，但對家人的思念從未減少。💛','您離鄉背井，只為給家人更好的生活。那是真正的勇氣。🙏','每個夜晚思念著遠方的家人——我們完全理解那種感受。🌙','您永遠把家人放在第一位。'+brand+'懂得這份心情。💙'],'限時促銷型':['⚡ 等等！這個專屬優惠只開放給在台移工——快看！','🚨 別錯過！在台移工限時貸款優惠現在就可以申請！','🔥 最新消息：在台移工限時借款方案！','💥 緊急通知：在台移工專屬特別優惠——名額有限！'],'親切對話型':['嗨，在台工作的朋友！最近資金有點緊？我有個好方法！👋','你知道嗎，現在有一種免擔保人的快速借款方式？👀','問個問題——如果突然需要用錢，你通常怎麼辦？🤔 讓我告訴你更好的方法！','Psst～有個重要資訊想告訴你 👂'],'勇氣賦權型':['您離開家鄉，為的是打造更好的未來。那需要真正的勇氣。💪','您工作的每一個小時，都是您堅韌不拔的証明。'+brand+'在您身邊。','您已經走了這麼遠——是時候讓您的財務也跟上腳步了。','像您這樣堅強的人，值得同樣強大的財務支援。💪'],'專業可信型':['來自'+brand+'給所有在台移工的官方財務資訊：',''+brand+'——在台移工值得信賴的財務夥伴。','在決定在哪裡借款之前，先閱讀'+brand+'的重要資訊：',''+brand+'——台灣合法且可靠的金融解決方案。'],'社群溫暖型':['互相幫助——這是'+brand+'的核心信念。🤝','在台移工社群——我們攜手前行。🫂','在異鄉，'+brand+'是您可以依靠的朋友。❤️',''+brand+'從移工的真實需求中誕生——由社群，為社群。'],'夢想訴求型':['想像一下這個月能匯更多錢回家給家人... 💭 完全可以做到！','夢想在家鄉蓋一棟房子？或是孩子的學費？就從這裡開始。🏠','您每匯一筆錢回家，就是向夢想邁進一步。🌟','您不只是在為今天工作——您在為未來打基礎。✨'],'問題解決型':['突如其來的帳單？家人急需資金？這是解決方法：','有緊急需求不能等待？'+brand+'有答案。','財務問題說來就來。幸好有'+brand+'隨時準備幫您。','緊急狀況不等人。'+brand+'也不等人——第一時間為您服務。']}
+  };
+  var MIDS = {
+    id:[brand+' hadir khusus untuk TKI Taiwan:\n\n💰 Pinjaman hingga NT$ '+amount.toLocaleString()+'\n⚡ Cair '+spd+'\n🤝 Tanpa agunan / penjamin\n📱 Daftar online, dokumen minimal\n⏱️ Cicilan hingga '+term+' bulan'+x,
+       'Apa yang '+brand+' tawarkan?\n\n✅ Dana: NT$ '+amount.toLocaleString()+'\n✅ Pencairan: '+spd+'\n✅ 0 agunan, 0 penjamin\n✅ Proses online mudah & aman\n✅ Angsuran fleksibel '+term+' bulan'+x,
+       '📌 Fakta penting:\n\n→ Pinjaman maks NT$ '+amount.toLocaleString()+'\n→ Cair '+spd+'\n→ Tanpa jaminan apapun\n→ Cicilan sampai '+term+' bulan\n→ CS Bahasa Indonesia'+x,
+       'Kamu layak mendapat yang terbaik:\n\n🌟 Dana hingga NT$ '+amount.toLocaleString()+'\n🌟 Cair '+spd+'\n🌟 Nol agunan, nol penjamin\n🌟 Daftar dari HP, kapanpun\n🌟 Cicilan ringan '+term+' bulan'+x],
+    vi:[brand+' mang đến giải pháp cho bạn:\n\n💰 Vay tối đa NT$ '+amount.toLocaleString()+'\n⚡ Giải ngân '+spd+'\n🤝 Không cần bảo lãnh\n📱 Đăng ký online, ít giấy tờ\n⏱️ Trả góp đến '+term+' tháng'+x,
+       'Những gì '+brand+' cung cấp:\n\n✅ Số tiền: NT$ '+amount.toLocaleString()+'\n✅ Giải ngân: '+spd+'\n✅ Không bảo lãnh, không tài sản\n✅ Đăng ký online nhanh\n✅ Trả góp '+term+' tháng'+x,
+       '📌 Những điều cần biết:\n\n→ Vay tối đa NT$ '+amount.toLocaleString()+'\n→ Giải ngân '+spd+'\n→ Không bảo lãnh\n→ Trả góp '+term+' tháng\n→ CS tiếng Việt'+x,
+       'Bạn xứng đáng được hỗ trợ tốt nhất:\n\n🌟 Vay tới NT$ '+amount.toLocaleString()+'\n🌟 Giải ngân '+spd+'\n🌟 Không bảo lãnh\n🌟 Đăng ký từ điện thoại\n🌟 Trả góp nhẹ nhàng '+term+' tháng'+x],
+    th:[brand+' มีสิ่งพิเศษสำหรับคุณ:\n\n💰 กู้สูงสุด NT$ '+amount.toLocaleString()+'\n⚡ โอนเงิน '+spd+'\n🤝 ไม่ต้องค้ำประกัน\n📱 สมัครออนไลน์ เอกสารน้อย\n⏱️ ผ่อนได้ถึง '+term+' เดือน'+x,
+       'สิ่งที่ '+brand+' มอบให้:\n\n✅ วงเงิน: NT$ '+amount.toLocaleString()+'\n✅ โอนเงิน: '+spd+'\n✅ ไม่ค้ำ ไม่หลักทรัพย์\n✅ สมัครออนไลน์ง่าย\n✅ ผ่อนได้ถึง '+term+' เดือน'+x],
+    ph:[brand+' ay may espesyal na alok:\n\n💰 Hanggang NT$ '+amount.toLocaleString()+'\n⚡ Ilalabas '+spd+'\n🤝 Walang guarantor\n📱 Online application\n⏱️ Bayad hanggang '+term+' buwan'+x,
+       'Ano ang inaalok ng '+brand+'?\n\n✅ Halaga: NT$ '+amount.toLocaleString()+'\n✅ Release: '+spd+'\n✅ Walang guarantor\n✅ Madaling online application\n✅ Bayad hanggang '+term+' buwan'+x],
+    en:[brand+' has a special solution for you:\n\n💰 Borrow up to NT$ '+amount.toLocaleString()+'\n⚡ Funds released '+spd+'\n🤝 No guarantor needed\n📱 Online application, minimal docs\n⏱️ Repay up to '+term+' months'+x,
+       'What '+brand+' offers:\n\n✅ Amount: NT$ '+amount.toLocaleString()+'\n✅ Disbursement: '+spd+'\n✅ Zero guarantor\n✅ Simple online process\n✅ Flexible '+term+'-month repayment'+x,
+       '📌 Key facts:\n\n→ Up to NT$ '+amount.toLocaleString()+'\n→ Released '+spd+'\n→ No guarantor required\n→ Repay up to '+term+' months\n→ Multilingual support'+x],
+    zh:[brand+'專為您帶來特別方案：\n\n💰 最高貸款 NT$ '+amount.toLocaleString()+'\n⚡ '+spd+'\n🤝 免擔保人申辦\n📱 線上申請，文件最少化\n⏱️ 最長 '+term+' 個月彈性還款'+x,
+       brand+'為在台移工提供：\n\n✅ 貸款金額：NT$ '+amount.toLocaleString()+'\n✅ 撥款速度：'+spd+'\n✅ 免擔保人、免抵押\n✅ 線上申請安全快速\n✅ 彈性分期最長 '+term+' 個月'+x,
+       '📌 重要資訊：\n\n→ 最高貸款 NT$ '+amount.toLocaleString()+'\n→ 撥款 '+spd+'\n→ 完全免擔保人\n→ 最長 '+term+' 個月分期\n→ 多語言客服支援'+x,
+       '您值得獲得最好的支援：\n\n🌟 最高借款 NT$ '+amount.toLocaleString()+'\n🌟 '+spd+'即刻入帳\n🌟 免擔保人免抵押\n🌟 手機即可申請\n🌟 輕鬆分期 '+term+' 個月'+x]
+  };
+  var CLOSES = {
+    id:['📞 Hubungi sekarang: '+phone+'\n💬 CS Bahasa Indonesia siap!\n\n'+brand+' — Terpercaya · Cepat · Resmi','📲 Daftar atau hubungi: '+phone+'\n\n'+brand+(tagline?' · '+tagline:''),'👉 Jangan tunda!\n📞 '+phone+' | '+brand,'🚀 Satu langkah lagi!\n📲 '+phone+' | '+brand],
+    vi:['📞 Liên hệ ngay: '+phone+'\n💬 Hỗ trợ tiếng Việt 24/7!\n\n'+brand+' — Uy tín · Nhanh · An toàn','📲 Đăng ký hoặc gọi: '+phone+'\n\n'+brand+(tagline?' · '+tagline:''),'👉 Đừng trì hoãn!\n📞 '+phone+' | '+brand,'🚀 Chỉ một bước!\n📲 '+phone+' | '+brand],
+    th:['📞 โทรหาเรา: '+phone+'\n💬 ทีมงานภาษาไทยพร้อมบริการ!\n\n'+brand+' — น่าเชื่อถือ · รวดเร็ว · ถูกกฎหมาย','📲 สมัครหรือโทร: '+phone+'\n\n'+brand+(tagline?' · '+tagline:''),'👉 อย่ารอช้า!\n📞 '+phone+' | '+brand,'🚀 อีกแค่ขั้นตอนเดียว!\n📲 '+phone+' | '+brand],
+    ph:['📞 Tawagan ngayon: '+phone+'\n💬 CS Filipino available!\n\n'+brand+' — Mapagkakatiwalaan · Mabilis · Ligtas','📲 Mag-apply o tumawag: '+phone+'\n\n'+brand+(tagline?' · '+tagline:''),'👉 Huwag mag-atubili!\n📞 '+phone+' | '+brand,'🚀 Isa na lang hakbang!\n📲 '+phone+' | '+brand],
+    en:['📞 Call now: '+phone+'\n💬 Multilingual support available!\n\n'+brand+' — Trusted · Fast · Licensed','📲 Apply or contact: '+phone+'\n\n'+brand+(tagline?' · '+tagline:''),'👉 Don\'t wait — act now!\n📞 '+phone+' | '+brand,'🚀 Just one step away!\n📲 '+phone+' | '+brand],
+    zh:['📞 立即聯繫：'+phone+'\n💬 多語言客服全天候待命！\n\n'+brand+' — 可信賴 · 快速 · 合法立案','📲 申請或來電：'+phone+'\n\n'+brand+(tagline?' · '+tagline:''),'👉 別再等了！立即行動。\n📞 '+phone+' | '+brand,'🚀 只差最後一步！\n📲 '+phone+' | '+brand]
+  };
+  var TAGS = {
+    id:['#TKIPinjaman #TKITaiwan #PinjamanCepat #DanaMendesak','#PinjamanTKI #TKIDiTaiwan #CairCepat #KeuanganTKI','#TKIFinance #PinjamanOnline #TaiwanTKI #DanaSiap','#KreditTKI #TKIBerdaya #PinjamanMudah #TaiwanFinance'],
+    vi:['#VayTiêuDùng #LaoĐộngĐàiLoan #VayNhanh #TàiChínhUyTín','#VayMoney #ĐàiLoanFinance #LaoĐộngViệt #VayOnline','#VayNhanhĐàiLoan #TàiChínhLaoĐộng #VayAnToàn #ĐồngHành','#TàiChínhViệt #VayKhôngCầnBảoLãnh #TiềnNhanh #VayDễDàng'],
+    th:['#สินเชื่อแรงงานไทย #แรงงานไต้หวัน #เงินด่วน #น่าเชื่อถือ','#กู้เงินไต้หวัน #สินเชื่อออนไลน์ #แรงงานThai #เงินเร็ว','#FinanceไทยTaiwan #สินเชื่อไม่ค้ำ #กู้เงินด่วน #สินเชื่อแรงงาน','#แรงงานThai #สินเชื่อปลอดภัย #กู้ง่ายไม่ยุ่งยาก #FinanceThai'],
+    ph:['#OFWPautang #OFWTaiwan #PautangMabilis #FinancialFreedom','#TaiwanOFW #PautangOnline #OFWFinance #WalangGuarantor','#OFWLoans #MabilisPautang #OFWHelp #PautangOFW','#TaiwanPinansyal #OFWMoney #OFWPower #PautangLigtas'],
+    en:['#MigrantLoan #OFWTaiwan #FastLoan #TrustedFinance','#TaiwanMigrant #MigrantWorkerFinance #QuickLoan #NoGuarantor','#OFWFinancialHelp #MigrantMoney #TaiwanLoan #WorkerFinance','#MigrantFinance #TaiwanWorkerLoan #InstantFunds #MigrantBanking'],
+    zh:['#移工貸款 #在台移工 #快速核貸 #安心借款','#移工金融 #台灣移工 #免擔保人 #快速撥款','#在台外籍勞工 #移工貸款首選 #快速到帳 #信賴品牌','#移工專屬方案 #安心在台 #借款免擔保 #快速核准']
+  };
+  var L = lang in OPENS ? lang : 'zh';
+  var openPool = OPENS[L][tone] || OPENS[L]['專業可信型'] || [''];
+  return R(openPool) + '\n\n' + R(MIDS[L]||MIDS.zh) + '\n\n' + R(CLOSES[L]||CLOSES.zh) + '\n\n' + R(TAGS[L]||TAGS.zh);
+}
+
+/* ══════════════════════════════════════
+   AI API
+══════════════════════════════════════ */
+/* ── API Key + Proxy management ── */
+var _apiKey = '';
+var _proxyUrl = '';
+
+(function(){
+  try {
+    var k = localStorage.getItem('_aak');
+    var p = localStorage.getItem('_apx');
+    if (k && k.startsWith('sk-ant-')) _apiKey = k;
+    if (p && p.startsWith('http')) _proxyUrl = p;
+  } catch(e){}
+})();
+
+function saveApiSettings() {
+  var k = (document.getElementById('keyInp')||{}).value || '';
+  var p = (document.getElementById('proxyInp')||{}).value || '';
+  k = k.trim(); p = p.trim().replace(/\/$/, '');
+  var errs = [];
+  if (!k) errs.push('請輸入 API Key');
+  else if (!k.startsWith('sk-ant-')) errs.push('API Key 應以 sk-ant- 開頭');
+  if (!p) errs.push('請輸入 Proxy URL');
+  else if (!p.startsWith('http')) errs.push('Proxy URL 應以 https:// 開頭');
+  if (errs.length) { showToast(errs[0]); return; }
+  _apiKey = k; _proxyUrl = p;
+  try { localStorage.setItem('_aak', k); localStorage.setItem('_apx', p); } catch(e){}
+  updateKeyStatus();
+  showToast('✅ 設定完成，AI 功能已啟用！');
+}
+
+function updateKeyStatus() {
+  var el = document.getElementById('keyStatus');
+  if (!el) return;
+  var ok = _apiKey.startsWith('sk-ant-') && _proxyUrl.startsWith('http');
+  el.innerHTML = ok
+    ? '<span style="color:var(--ok)">✓ AI 功能已啟用</span>'
+    : '<span style="color:var(--mu)">未設定 — 使用本地模板生成</span>';
+  var ki = document.getElementById('keyInp');
+  var pi = document.getElementById('proxyInp');
+  if (ki && _apiKey) ki.value = _apiKey;
+  if (pi && _proxyUrl) pi.value = _proxyUrl;
+}
+
+function hasAI() {
+  return _apiKey.startsWith('sk-ant-') && _proxyUrl.startsWith('http');
+}
+
+async function callAI(prompt, maxTok) {
+  if (!hasAI()) throw new Error('NO_KEY');
+  var res = await fetch(_proxyUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': _apiKey },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTok || 1000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  var txt = await res.text();
+  var d;
+  try { d = JSON.parse(txt); } catch(e) { throw new Error('解析失敗: ' + txt.slice(0,80)); }
+  if (!res.ok || d.error) throw new Error((d.error&&(d.error.message||JSON.stringify(d.error)))||'HTTP '+res.status);
+  return (d.content||[]).map(function(b){return b.text||'';}).join('');
+}
+
+
+function safeJSON(raw) {
+  try {
+    var cleaned = raw.replace(/```json|```/g,'').trim();
+    // extract first {...} block
+    var m = cleaned.match(/\{[\s\S]*\}/);
+    if (m) return JSON.parse(m[0]);
+  } catch(e) {}
+  return null;
+}
+
+/* ══════════════════════════════════════
+   GENERATE
+══════════════════════════════════════ */
+async function doGen() {
+  if (!validate()) { showToast('請修正表單錯誤'); return; }
+  var langs = getActiveLangs();
+  if (langs.length === 0) { showToast('請至少選擇一種語言'); return; }
+
+  var btn = document.getElementById('genBtn');
+  var lbl = document.getElementById('genLbl');
+  btn.disabled = true;
+  lbl.textContent = '⏳ 生成中...';
+
+  var amt = parseInt(document.getElementById('amtRange').value);
+  var spd = document.getElementById('speedSel').value;
+  var trm = document.getElementById('termSel').value;
+  var brand = document.getElementById('brandName').value.trim();
+  var phone = document.getElementById('brandPhone').value.trim();
+  var tagline = document.getElementById('tagline').value.trim();
+  var extra = document.getElementById('extra').value.trim();
+  var tone = R(TONES);
+  var theme = R(THEMES);
+  var layout = R(LAYOUTS);
+
+  var spdLabel = {'1hr':'1小時內撥款',same:'當日核准撥款',next:'次工作日撥款'}[spd];
+  var toneDesc = {
+    '情感故事型':'emotional storytelling — focus on homesickness, family love, sacrifice',
+    '限時促銷型':'urgent limited-time offer — create FOMO, caps, exclamation marks',
+    '親切對話型':'friendly conversational — like a trusted friend texting, Q&A style',
+    '勇氣賦權型':'bold empowerment — celebrate migrant worker strength and courage',
+    '專業可信型':'professional trustworthy — emphasize safety, legality, transparency',
+    '社群溫暖型':'community warmth — fellow migrant helping fellow migrant, togetherness',
+    '夢想訴求型':'aspirational dreams — paint vivid picture of better future for family',
+    '問題解決型':'problem-solution — directly address pain points then solve each one'
+  }[tone] || 'creative and engaging';
+
+  // Build step labels
+  var stepLabels = ['AI 生成廣告概念'];
+  langs.forEach(function(l){ stepLabels.push(LM[l].flag+' '+LM[l].name); });
+  stepLabels.push('完成整合');
+
+  var bd = document.getElementById('bd');
+  bd.innerHTML = '<div class="prog fu"><div class="prog-ico">✦</div><div class="prog-h">AI 正在創作</div><div class="prog-s">由 Claude 即時生成，每次完全不同</div><div class="prog-steps">'
+    + stepLabels.map(function(s,i){ return '<div class="pstep" id="ps'+i+'"><div class="pdot"></div>'+s+'</div>'; }).join('')
+    + '</div><div class="prog-bw"><div class="prog-b" id="pb" style="width:4%"></div></div></div>';
+
+  function step(i, pct) {
+    document.querySelectorAll('.pstep').forEach(function(e){ e.classList.remove('on'); });
+    var el = document.getElementById('ps'+i); if(el) el.classList.add('on');
+    var pb = document.getElementById('pb'); if(pb&&pct) pb.style.width=pct+'%';
+    lbl.textContent = '✦ AI 生成中...';
+  }
+  step(0, 8);
+
+  try {
+    // ── Step 1: Generate card data (multilingual) via AI ──
+    var langNames = langs.map(function(l){ return LM[l].name+' ('+l+')'; }).join(', ');
+    var cardPrompt = 'You are a professional ad copywriter for migrant worker financial services in Taiwan. '
+      + 'Generate ad card text for ALL these languages simultaneously: '+langNames+'. '
+      + 'Tone: '+toneDesc+'. '
+      + 'Brand: '+brand+'. Loan: up to NT$ '+amt.toLocaleString()+'. Disbursement: '+spdLabel+'. Term: up to '+trm+' months. '
+      + (tagline?'Brand tagline: '+tagline+'. ':'')
+      + (extra?'Extra info: '+extra+'. ':'')
+      + 'CRITICAL: No interest rates. Be creative, avoid clichés. Each generation must feel fresh and different.'
+      + '\n\nReturn ONLY valid JSON (no markdown, no explanation):\n'
+      + '{\n'
+      + '  "layout": one of: standard|reverse|minimal|bold|stats|story,\n'
+      + '  "langs": {\n'
+      + langs.map(function(l){
+          return '    "'+l+'": {"eyebrow":"UPPERCASE 3-8 words max","h1":"impactful 2-6 word headline","h2":"amount phrase in '+LM[l].name+'","sub":"15-25 word brand description in '+LM[l].name+'","features":["feat1","feat2","feat3","feat4","feat5"],"cta":"action button text in '+LM[l].name+'"}'
+        }).join(',\n')
+      + '\n  },\n'
+      + '  "speed": {'+langs.map(function(l){return '"'+l+'":"disbursement speed phrase in '+LM[l].name+'"';}).join(',')+'}\n'
+      + '}';
+
+    var cardRaw = await callAI(cardPrompt, 1200);
+    var cardJSON = safeJSON(cardRaw);
+    if (!cardJSON || !cardJSON.langs) throw new Error('Card JSON invalid');
+
+    var cardPicks = {};
+    langs.forEach(function(l){
+      cardPicks[l] = {
+        eyebrow: (cardJSON.langs[l]||{}).eyebrow || '移工專屬金融方案',
+        h1: (cardJSON.langs[l]||{}).h1 || brand,
+        h2: (cardJSON.langs[l]||{}).h2 || 'NT$ '+amt.toLocaleString(),
+        sub: (cardJSON.langs[l]||{}).sub || brand+' — 在台移工首選',
+        features: (cardJSON.langs[l]||{}).features || ['免擔保人','線上申請','多語客服','彈性還款','合法立案'],
+        cta: (cardJSON.langs[l]||{}).cta || '立即申請',
+        speed: (cardJSON.speed||{})[l] || spdLabel
+      };
+    });
+    if (cardJSON.layout && LAYOUTS.indexOf(cardJSON.layout) > -1) layout = cardJSON.layout;
+
+    step(1, 25);
+
+    // ── Step 2: Generate social post copy per language (parallel) ──
+    var copies = {};
+    var copyPromises = langs.map(function(l, i){
+      var meta = LM[l];
+      var copyPrompt = 'Write a creative social media ad post in '+meta.name+' (language code: '+l+') for migrant workers in Taiwan. '
+        + 'Brand: '+brand+'. Phone: '+phone+'. Loan up to NT$ '+amt.toLocaleString()+'. '
+        + 'Disbursement: '+spdLabel+'. Term: up to '+trm+' months. '
+        + (extra?'Note: '+extra+'. ':'')
+        + 'Tone: '+toneDesc+'. '
+        + 'RULES: Write ENTIRELY in '+meta.name+' (except brand name & numbers). '
+        + 'Do NOT mention interest rates. Length: 160-250 words. '
+        + 'Include 3-5 emojis naturally. End with 3-5 hashtags in '+meta.name+'. '
+        + 'Include phone number '+phone+' naturally. '
+        + 'CRITICAL: Opening line must be surprising and hook immediately — NEVER start with generic phrases. '
+        + 'Make it feel genuinely written by a human who understands migrant worker life in Taiwan. '
+        + 'Each generation must be completely different from previous ones — vary structure, tone, and imagery.\n\n'
+        + 'Return ONLY the post text, nothing else.';
+
+      return callAI(copyPrompt, 800).then(function(body){
+        copies[l] = { flag: meta.flag, name: meta.name, body: body.trim() };
+        step(i+1, Math.round(25 + (i+1)/langs.length * 60));
+      }).catch(function(err){
+        // fallback to local on copy failure
+        copies[l] = { flag: meta.flag, name: meta.name, body: makeCopy(l, tone, brand, phone, amt, spd, trm, extra, tagline) };
+        step(i+1, Math.round(25 + (i+1)/langs.length * 60));
+      });
+    });
+
+    await Promise.all(copyPromises);
+    step(stepLabels.length-1, 96);
+
+    // ── Finalize ──
+    var errs = [];
+    if (langs.length < 2) errs.push({t:'warn',id:'ml',ti:'只有一種語言',de:'建議選擇多種語言擴大觸及。',fi:'左側選擇更多語言。'});
+    if (amt > 200000) errs.push({t:'warn',id:'ha',ti:'高額貸款建議補充說明',de:'NT$ '+amt.toLocaleString()+' 屬高額信貸。',fi:'在補充說明加入申請資格。'});
+    if (!tagline) errs.push({t:'warn',id:'nt',ti:'建議加入廣告標語',de:'標語提升品牌辨識度。',fi:'填入廣告標語欄位。'});
+    errs.push({t:'ok',id:'bn',ti:'品牌名稱格式正確',de:'符合廣告規範。',fi:null});
+    if (langs.length >= 2) errs.push({t:'ok',id:'ml2',ti:'多語言覆蓋（'+langs.length+' 種）',de:'有效擴大觸及範圍。',fi:null});
+    if (spd === '1hr') errs.push({t:'ok',id:'sp',ti:'1 小時核貸是強力賣點',de:'對急需資金的移工極具吸引力。',fi:null});
+    errs.push({t:'ok',id:'ai',ti:'由 Claude AI 即時生成',de:'每次生成皆為全新原創內容，非固定模板。',fi:null});
+    var errCnt = errs.filter(function(e){ return e.t==='err'; }).length;
+
+    S.result = { brand, phone, amount:amt, speed:spd, term:trm, tone, theme, layout, langs, copies, errs, cardPicks, tagline };
+    S.previewLang = langs[0];
+    S.tab = 'preview';
+
+    var badge = document.getElementById('ebadge');
+    badge.textContent = errCnt; badge.style.display = errCnt>0?'inline-flex':'none';
+    btn.disabled = false; lbl.textContent = '🔀 重新隨機生成';
+    for(var i=0;i<3;i++) document.getElementById('tab'+i).classList.toggle('on',i===0);
+    showPreview();
+    showToast('✨ AI 生成完成！風格：'+tone+' · 版式：'+layout);
+
+  } catch(err) {
+    // Full local fallback if AI completely fails
+    console.warn('AI failed, using local fallback:', err.message);
+    // Show error in progress area briefly
+    var bd2 = document.getElementById('bd');
+    if (bd2) bd2.innerHTML = '<div class="prog"><div class="prog-ico" style="animation:none">⚠️</div><div class="prog-h">AI 無法連線</div><div class="prog-s" style="color:var(--er)">' + (err.message||'未知錯誤') + '</div><div class="prog-s">切換至本地隨機生成模式...</div></div>';
+    await new Promise(function(r){setTimeout(r,1200);});
+    var cardPicks2 = {};
+    langs.forEach(function(l){ cardPicks2[l] = cardText(l, tone, brand, amt, spd, trm); });
+    var copies2 = {};
+    langs.forEach(function(l){
+      copies2[l] = { flag:LM[l].flag, name:LM[l].name, body: makeCopy(l, tone, brand, phone, amt, spd, trm, extra, tagline) };
+    });
+    var errs2 = [{t:'warn',id:'ai-fb',ti:'使用本地隨機模板',de:'AI 服務暫時無法使用，已切換至本地隨機生成。',fi:null}];
+    errs2.push({t:'ok',id:'bn',ti:'品牌名稱格式正確',de:'符合廣告規範。',fi:null});
+
+    S.result = { brand, phone, amount:amt, speed:spd, term:trm, tone, theme, layout, langs, copies:copies2, errs:errs2, cardPicks:cardPicks2, tagline };
+    S.previewLang = langs[0];
+    S.tab = 'preview';
+    btn.disabled = false; lbl.textContent = '🔀 重新隨機生成';
+    for(var i=0;i<3;i++) document.getElementById('tab'+i).classList.toggle('on',i===0);
+    showPreview();
+    var isNoKey = err && (err.message === 'NO_KEY');
+    showToast(isNoKey ? '⚡ 本地模板生成完成（填入 API Key 可啟用 AI）' : '⚡ 使用本地隨機生成（' + (err&&err.message?err.message.slice(0,30):'') + '）');
+  }
+}
+
+/* ══════════════════════════════════════
+   SHOW PREVIEW
+══════════════════════════════════════ */
+function showPreview() {
+  var r = S.result;
+  var A = r.theme.ac;
+  var bg = r.theme.bg;
+  var gl = r.theme.gl;
+  var cp = r.cardPicks[S.previewLang] || r.cardPicks[r.langs[0]];
+  var cc = A+'44';
+
+  // lang tabs
+  var langTabs = '<div class="lsw">' + r.langs.map(function(l){
+    var on = l===S.previewLang;
+    return '<button class="lbtn'+(on?' on':'')+'" onclick="S.previewLang=\''+l+'\';showPreview()" style="'+(on?'background:var(--ink);color:'+A:'')+'">'
+      +LM[l].flag+' '+LM[l].label+'</button>';
+  }).join('') + '</div>';
+
+  var kpi = '<div class="krow fu">'
+    +'<div class="kpi"><div class="kv" style="color:'+A+'">NT$'+(r.amount/10000).toFixed(0)+'萬</div><div class="kl">最高額度</div></div>'
+    +'<div class="kpi"><div class="kv" style="color:'+A+'">'+r.langs.length+'</div><div class="kl">語言版本</div></div>'
+    +'<div class="kpi"><div class="kv" style="color:'+A+'">'+r.term+'M</div><div class="kl">最長還款</div></div>'
+    +'</div>';
+
+  var feats = (cp.features||[]).map(function(f){ return '<div class="aff"><div class="afd" style="background:'+A+'"></div>'+f+'</div>'; }).join('');
+  var ltags = r.langs.map(function(l){ return '<div class="aft">'+LM[l].label+'</div>'; }).join('');
+  var LNAMES = {standard:'標準版',reverse:'金額優先版',minimal:'極簡版',bold:'粗體衝擊版',stats:'數據版',story:'故事版'};
+  var tbadge = '<div class="tbadge">✦ 風格：'+r.tone+' &nbsp;·&nbsp; 主題：'+r.theme.n+' &nbsp;·&nbsp; 版式：'+(LNAMES[r.layout]||r.layout)+'</div>';
+
+  var adHtml = buildCard(r, cp, A, bg, gl, cc, feats, ltags);
+  var actions = '<div class="arow"><button class="btn p" onclick="goTab(1,\'copy\')">多語文案</button><button class="btn" onclick="goTab(2,\'errors\')">排錯報告</button><button class="btn" onclick="copyAll()">複製全部</button><button class="btn g" onclick="doGen()">🔀 重新生成</button></div>';
+
+  document.getElementById('bd').innerHTML = langTabs + tbadge + kpi + '<div class="adwrap fu"><div class="fmtlbl">廣告卡片預覽</div>' + adHtml + actions + '</div>';
+}
+
+/* ══════════════════════════════════════
+   CARD BUILDER — 6 layouts
+══════════════════════════════════════ */
+function buildCard(r, cp, A, bg, gl, cc, feats, ltags) {
+  var foot = '<div class="adfoot"><div class="afb">'+r.brand+(cp.speed?' · '+cp.speed:'')+'</div><div class="aflt">'+ltags+'</div></div>';
+  var glow = '<div class="cgl" style="background:radial-gradient(ellipse at 28% 18%,'+gl+' 0%,transparent 55%)"></div>';
+  var corners = '<div class="co tl" style="border-color:'+cc+'"></div><div class="co tr" style="border-color:'+cc+'"></div><div class="co bl" style="border-color:'+cc+'"></div><div class="co br" style="border-color:'+cc+'"></div>';
+
+  if (r.layout==='reverse') {
+    return '<div class="adcard fu" style="background:'+bg+'">'+glow+corners
+      +'<div class="adb"><div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.35rem"><div><div style="font-size:.56rem;letter-spacing:3px;text-transform:uppercase;color:'+A+';margin-bottom:.42rem">'+cp.eyebrow+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:2.7rem;font-weight:700;color:'+A+';line-height:1">NT$<br>'+r.amount.toLocaleString()+'</div><div style="font-size:.6rem;color:rgba(255,255,255,.32);margin-top:.26rem;letter-spacing:1px">最高貸款金額</div></div><div style="text-align:right;padding-top:.22rem"><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.45rem;font-weight:700;color:#fff;line-height:1.2">'+cp.h1+'</div><div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.38rem;max-width:132px">'+cp.sub+'</div></div></div><div style="height:1px;background:linear-gradient(to right,'+A+'55,transparent);margin-bottom:1.15rem"></div><div class="adft2" style="margin-bottom:1.25rem">'+feats+'</div><div style="display:flex;align-items:center;justify-content:space-between;padding:.82rem 1.1rem;background:'+A+'12;border:1px solid '+A+'20;margin-bottom:1.25rem"><div style="font-size:.68rem;color:rgba(255,255,255,.52)">'+cp.speed+'</div><div style="font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:1px">'+r.brand+'</div></div><div class="acrow"><button class="acta" style="background:'+A+';color:#0d0a04">'+cp.cta+'</button><button class="aph">📞 '+r.phone+'</button></div></div>'+foot+'</div>';
+  }
+  if (r.layout==='minimal') {
+    return '<div class="adcard fu" style="background:'+bg+'">'+glow+corners
+      +'<div class="adb" style="padding:2.4rem 2.1rem 2rem"><div style="font-size:.58rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:1.9rem">'+r.brand+' · '+cp.eyebrow+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:2.9rem;font-weight:700;color:#fff;line-height:1;margin-bottom:.38rem">'+cp.h1+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.35rem;font-weight:600;color:'+A+';margin-bottom:1.65rem">'+cp.h2+'</div><div style="height:1px;background:'+A+'33;margin-bottom:1.65rem"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.56rem;margin-bottom:1.65rem">'+(cp.features||[]).slice(0,4).map(function(f){ return '<div style="font-size:.7rem;color:rgba(255,255,255,.56);display:flex;align-items:center;gap:.4rem"><span style="color:'+A+'">◆</span>'+f+'</div>'; }).join('')+'</div><div style="display:flex;align-items:center;gap:.76rem;padding:.86rem 1.1rem;border:1px solid '+A+'26;margin-bottom:1.3rem"><div style="font-size:1.55rem;font-weight:700;font-family:\'Cormorant Garamond\',serif;color:'+A+'">⚡</div><div><div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.16rem">撥款速度</div><div style="font-size:.82rem;color:rgba(255,255,255,.76);font-weight:600">'+cp.speed+'</div></div></div><div class="acrow"><button class="acta" style="background:'+A+';color:#0d0a04">'+cp.cta+'</button><button class="aph">📞 '+r.phone+'</button></div></div>'+foot+'</div>';
+  }
+  if (r.layout==='bold') {
+    return '<div class="adcard fu" style="background:'+bg+'">'+glow+corners
+      +'<div style="padding:1.9rem 2rem 0;position:relative;z-index:1"><div style="font-size:.56rem;letter-spacing:3px;text-transform:uppercase;color:'+A+';font-weight:600;margin-bottom:.75rem">'+cp.eyebrow+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:3.2rem;font-weight:700;color:#fff;line-height:.95;letter-spacing:-1px;margin-bottom:.5rem">'+cp.h1.toUpperCase()+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.25rem;font-weight:600;color:'+A+';margin-bottom:.72rem">'+cp.h2+'</div><div style="font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.7;margin-bottom:1.35rem">'+cp.sub+'</div></div><div style="background:'+A+';padding:1.1rem 2rem;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,0,0,.46)">最高貸款</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.7rem;font-weight:700;color:#0d0a04;line-height:1">NT$ '+r.amount.toLocaleString()+'</div></div><div style="text-align:right"><div style="font-size:.56rem;color:rgba(0,0,0,.42);letter-spacing:1px">撥款速度</div><div style="font-size:.78rem;font-weight:700;color:#0d0a04;margin-top:.13rem">'+cp.speed+'</div></div></div><div style="padding:1.15rem 2rem 1.45rem;position:relative;z-index:1"><div style="display:flex;flex-wrap:wrap;gap:.42rem;margin-bottom:1.2rem">'+(cp.features||[]).map(function(f){ return '<span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);padding:.2rem .6rem;font-size:.66rem;color:rgba(255,255,255,.6)">'+f+'</span>'; }).join('')+'</div><div class="acrow"><button class="acta" style="background:#fff;color:#0d0a04">'+cp.cta+'</button><button class="aph" style="border-color:rgba(255,255,255,.26)">📞 '+r.phone+'</button></div></div>'+foot+'</div>';
+  }
+  if (r.layout==='stats') {
+    var spdShort = {'1hr':'1小時',same:'當天',next:'次日'};
+    return '<div class="adcard fu" style="background:'+bg+'">'+glow+corners
+      +'<div class="adb"><div class="adey"><div class="adel" style="background:'+A+'"></div><div class="adet" style="color:'+A+'">'+cp.eyebrow+'</div></div><div class="adh">'+cp.h1+'<br><em style="color:'+A+'">'+cp.h2+'</em></div><div class="adsb">'+cp.sub+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:'+A+'20;border:1px solid '+A+'20;margin-bottom:1.35rem"><div style="background:'+bg+';padding:.8rem .62rem;text-align:center"><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.55rem;font-weight:700;color:'+A+';line-height:1">'+(spdShort[r.speed]||'快速')+'</div><div style="font-size:.56rem;color:rgba(255,255,255,.3);letter-spacing:1px;margin-top:.2rem;text-transform:uppercase">撥款</div></div><div style="background:'+bg+';padding:.8rem .62rem;text-align:center;border-left:1px solid '+A+'20;border-right:1px solid '+A+'20"><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.55rem;font-weight:700;color:'+A+';line-height:1">'+r.term+'月</div><div style="font-size:.56rem;color:rgba(255,255,255,.3);letter-spacing:1px;margin-top:.2rem;text-transform:uppercase">還款期</div></div><div style="background:'+bg+';padding:.8rem .62rem;text-align:center"><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.55rem;font-weight:700;color:'+A+';line-height:1">0</div><div style="font-size:.56rem;color:rgba(255,255,255,.3);letter-spacing:1px;margin-top:.2rem;text-transform:uppercase">擔保人</div></div></div><div class="adft2" style="margin-bottom:1.35rem">'+feats+'</div><div class="acrow"><button class="acta" style="background:'+A+';color:#0d0a04">'+cp.cta+'</button><button class="aph">📞 '+r.phone+'</button></div></div>'+foot+'</div>';
+  }
+  if (r.layout==='story') {
+    var quotes = ['"每個月辛苦的薪水，都是對家人的承諾。"','"在最需要的時刻，'+r.brand+'為您撐起那一把傘。"','"借款不是示弱，是讓您走得更遠的明智之舉。"','"您值得擁有最快、最安心的財務支援。"','"距離阻隔不了愛，但財務困難不能成為您的阻礙。"'];
+    return '<div class="adcard fu" style="background:'+bg+'">'+glow+corners
+      +'<div class="adb" style="padding:2.1rem 2.1rem 1.5rem"><div style="font-size:.56rem;letter-spacing:3px;text-transform:uppercase;color:'+A+';font-weight:600;margin-bottom:1.1rem">'+cp.eyebrow+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.1rem;font-weight:400;color:rgba(255,255,255,.7);line-height:1.62;font-style:italic;margin-bottom:1.28rem;border-left:2px solid '+A+';padding-left:.9rem">'+R(quotes)+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.85rem;font-weight:700;color:#fff;margin-bottom:.26rem">'+cp.h1+'</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.2rem;color:'+A+';margin-bottom:1.28rem">'+cp.h2+'</div><div style="height:1px;background:linear-gradient(to right,'+A+'44,transparent);margin-bottom:1.15rem"></div><div class="adft2" style="margin-bottom:1.2rem">'+feats+'</div><div style="display:flex;align-items:center;gap:.82rem;padding:.8rem 1rem;background:'+A+'10;border:1px solid '+A+'20;margin-bottom:1.2rem"><div style="flex:1"><div style="font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.18rem">撥款速度</div><div style="font-size:.8rem;color:rgba(255,255,255,.74);font-weight:600">'+cp.speed+'</div></div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.45rem;font-weight:700;color:'+A+'">NT$'+r.amount.toLocaleString()+'</div></div><div class="acrow"><button class="acta" style="background:'+A+';color:#0d0a04">'+cp.cta+'</button><button class="aph">📞 '+r.phone+'</button></div></div>'+foot+'</div>';
+  }
+  // standard (default)
+  return '<div class="adcard fu" style="background:'+bg+'">'+glow+corners
+    +'<div class="adb"><div class="adey"><div class="adel" style="background:'+A+'"></div><div class="adet" style="color:'+A+'">'+cp.eyebrow+'</div></div><div class="adh">'+cp.h1+'<br><em style="color:'+A+'">'+cp.h2+'</em></div><div class="adsb">'+cp.sub+'</div><div class="addv" style="background:linear-gradient(to right,'+A+'55,transparent)"></div><div class="adft2">'+feats+'</div><div class="aamt" style="background:'+A+'10;border:1px solid '+A+'22"><div><div class="aal">最高貸款金額</div><div class="aav" style="color:'+A+'"><span class="aac">NT$</span>'+r.amount.toLocaleString()+'</div></div><div style="text-align:right"><div class="aal">撥款速度</div><div class="aas">'+cp.speed+'</div></div></div><div class="acrow"><button class="acta" style="background:'+A+';color:#0d0a04">'+cp.cta+'</button><button class="aph">📞 '+r.phone+'</button></div></div>'+foot+'</div>';
+}
+
+/* ══════════════════════════════════════
+   REGEN CARD TEXT (AI)
+══════════════════════════════════════ */
+async function regenCard() {
+  var r = S.result;
+  if (!r) return;
+  var btn = document.querySelector('.btn.g[onclick="regenCard()"]');
+  if (btn) { btn.disabled=true; btn.textContent='🤖 生成中...'; }
+  var langs = r.langs;
+  var newTone = R(TONES);
+  var newTheme = R(THEMES);
+  var newLayout = R(LAYOUTS);
+  var spdLabel = {'1hr':'1小時內撥款',same:'當日核准撥款',next:'次工作日撥款'}[r.speed];
+  var toneDesc = {'情感故事型':'emotional storytelling','限時促銷型':'urgent limited offer','親切對話型':'friendly conversational','勇氣賦權型':'bold empowerment','專業可信型':'professional trustworthy','社群溫暖型':'community warmth','夢想訴求型':'aspirational dreams','問題解決型':'problem-solution'}[newTone]||'creative';
+
+  try {
+    var langNames = langs.map(function(l){ return LM[l].name+' ('+l+')'; }).join(', ');
+    var prompt = 'You are a professional ad copywriter. Generate ad card text for these languages: '+langNames+'. '
+      + 'Tone: '+toneDesc+'. Brand: '+r.brand+'. Loan: NT$ '+r.amount.toLocaleString()+'. Disbursement: '+spdLabel+'. Term: '+r.term+' months. '
+      + 'Be creative, varied, different from typical ads. No interest rates.'
+      + '\n\nReturn ONLY valid JSON:\n'
+      + '{"layout":"'+newLayout+'","langs":{'
+      + langs.map(function(l){ return '"'+l+'":{"eyebrow":"UPPERCASE short eyebrow","h1":"2-5 word headline","h2":"amount in '+LM[l].name+'","sub":"brand description in '+LM[l].name+'","features":["f1","f2","f3","f4","f5"],"cta":"action text in '+LM[l].name+'"}'; }).join(',')
+      + '},"speed":{'+langs.map(function(l){return '"'+l+'":"speed phrase in '+LM[l].name+'"';}).join(',')+'}}';
+
+    var raw = await callAI(prompt, 1000);
+    var json = safeJSON(raw);
+    if (json && json.langs) {
+      langs.forEach(function(l){
+        if (json.langs[l]) r.cardPicks[l] = {
+          eyebrow: json.langs[l].eyebrow||r.cardPicks[l].eyebrow,
+          h1: json.langs[l].h1||r.cardPicks[l].h1,
+          h2: json.langs[l].h2||r.cardPicks[l].h2,
+          sub: json.langs[l].sub||r.cardPicks[l].sub,
+          features: json.langs[l].features||r.cardPicks[l].features,
+          cta: json.langs[l].cta||r.cardPicks[l].cta,
+          speed: (json.speed||{})[l]||r.cardPicks[l].speed
+        };
+      });
+      if (json.layout && LAYOUTS.indexOf(json.layout)>-1) r.layout = json.layout;
+      r.tone = newTone; r.theme = newTheme;
+    }
+  } catch(e) {
+    // fallback: regenerate locally
+    langs.forEach(function(l){ r.cardPicks[l] = cardText(l, newTone, r.brand, r.amount, r.speed, r.term); });
+    r.tone = newTone; r.theme = newTheme; r.layout = newLayout;
+  }
+  if (btn) { btn.disabled=false; btn.textContent='🎨 重新生成圖文'; }
+  showPreview();
+  showToast('🎨 廣告圖文已重新生成');
+}
+
+/* ══════════════════════════════════════
+   SHOW COPY
+══════════════════════════════════════ */
+function showCopy() {
+  var copies = S.result.copies;
+  var html = '<div class="clist fu">' + Object.keys(copies).map(function(code){
+    var c = copies[code];
+    return '<div class="cblk"><div class="cbh"><div class="cbl">'+c.name+'</div><div class="cbf">'+c.flag+'</div></div><div class="ct" id="ct-'+code+'" contenteditable="false">'+c.body+'</div><div class="cba"><button class="btn p" onclick="cpOne(\''+code+'\')">複製</button><button class="btn" onclick="editCt(\''+code+'\')">編輯</button><button class="btn g" onclick="regenLang(\''+code+'\')">🔀 重新生成</button></div></div>';
+  }).join('') + '</div>';
+  document.getElementById('bd').innerHTML = html;
+}
+
+async function regenLang(code) {
+  var el = document.getElementById('ct-'+code); if(!el) return;
+  el.style.opacity = '.35'; el.textContent = '🤖 AI 重新生成中...';
+  var r = S.result;
+  var meta = LM[code];
+  var newTone = R(TONES);
+  var toneDesc = {
+    '情感故事型':'emotional storytelling — homesickness, family love, sacrifice',
+    '限時促銷型':'urgent limited-time offer with FOMO and caps',
+    '親切對話型':'friendly conversational Q&A like a trusted friend texting',
+    '勇氣賦權型':'bold empowerment celebrating migrant worker strength',
+    '專業可信型':'professional trustworthy emphasizing safety and legality',
+    '社群溫暖型':'community warmth of fellow migrants helping each other',
+    '夢想訴求型':'aspirational dreams painting better future for family',
+    '問題解決型':'direct problem-solution addressing migrant pain points'
+  }[newTone] || 'creative and engaging';
+
+  try {
+    var prompt = 'Write a creative social media ad post in '+meta.name+' for migrant workers in Taiwan. '
+      + 'Brand: '+r.brand+'. Phone: '+r.phone+'. Loan up to NT$ '+r.amount.toLocaleString()+'. '
+      + 'Disbursement: '+({'1hr':'1小時內撥款',same:'當日核准撥款',next:'次工作日撥款'}[r.speed]||r.speed)+'. Term: up to '+r.term+' months. '
+      + 'Tone: '+toneDesc+'. '
+      + 'RULES: Write ENTIRELY in '+meta.name+'. No interest rates. 160-250 words. '
+      + '3-5 natural emojis. End with 3-5 hashtags. Include phone '+r.phone+'. '
+      + 'Opening line must be SURPRISING and immediately hook the reader. '
+      + 'Make it completely different from anything generic — vary structure creatively. '
+      + 'Return ONLY the post text, nothing else.';
+    var body = await callAI(prompt, 800);
+    r.copies[code].body = body.trim();
+    el.style.opacity = '1'; el.textContent = body.trim();
+    showToast(meta.flag+' AI 重新生成完成');
+  } catch(err) {
+    var body = makeCopy(code, newTone, r.brand, r.phone, r.amount, r.speed, r.term, document.getElementById('extra').value.trim(), r.tagline);
+    r.copies[code].body = body;
+    el.style.opacity = '1'; el.textContent = body;
+    showToast(meta.flag+' 文案已重新生成（本地模式）');
+  }
+}
+
+/* ══════════════════════════════════════
+   SHOW ERRORS
+══════════════════════════════════════ */
+function showErrors() {
+  var errs = S.result.errs;
+  var es=errs.filter(function(e){return e.t==='err';}), ws=errs.filter(function(e){return e.t==='warn';}), os=errs.filter(function(e){return e.t==='ok';});
+  function items(list){ return list.map(function(e){ return '<div class="ei is-'+e.t+'" id="ei-'+e.id+'"><div class="eico">'+{err:'❌',warn:'⚠️',ok:'✅'}[e.t]+'</div><div class="ebd"><div class="eti">'+e.ti+'</div><div class="ede">'+e.de+'</div>'+(e.fi?'<div class="efi">建議：'+e.fi+'</div>':'')+'</div>'+(e.fi?'<button class="bfix" onclick="fixE(\''+e.id+'\')">修正</button>':'')+'</div>'; }).join(''); }
+  document.getElementById('bd').innerHTML = '<div class="fu">'
+    +(es.length?'<div class="esec"><div class="esh"><div class="est">需修正 <span class="bdg be">'+es.length+'</span></div><button class="btn" onclick="fixAll()">全部修正</button></div><div class="elist">'+items(es)+'</div></div>':'')
+    +(ws.length?'<div class="esec"><div class="esh"><div class="est">建議優化 <span class="bdg bw">'+ws.length+'</span></div></div><div class="elist">'+items(ws)+'</div></div>':'')
+    +'<div class="esec"><div class="esh"><div class="est">通過檢查 <span class="bdg bo">'+os.length+'</span></div></div><div class="elist">'+items(os)+'</div></div></div>';
+}
+
+function fixE(id){ var el=document.getElementById('ei-'+id); if(!el)return; el.classList.add('done'); el.querySelector('.eico').textContent='✅'; var b=el.querySelector('.bfix'); if(b)b.remove(); if(id==='nt')document.getElementById('tagline').focus(); showToast('已標記修正'); }
+function fixAll(){ document.querySelectorAll('.ei:not(.done)').forEach(function(el){ fixE(el.id.replace('ei-','')); }); showToast('所有問題已處理'); }
+function cpOne(code){ var el=document.getElementById('ct-'+code); if(el){navigator.clipboard.writeText(el.innerText);showToast('文案已複製');} }
+function editCt(code){ var el=document.getElementById('ct-'+code); if(!el)return; el.contentEditable='true'; el.style.borderColor='var(--go)'; el.style.padding='.3rem'; el.focus(); showToast('可直接編輯文案'); }
+function copyAll(){ if(!S.result)return; var all=Object.values(S.result.copies).map(function(c){return c.body;}).join('\n\n'+'─'.repeat(32)+'\n\n'); navigator.clipboard.writeText(all); showToast('所有文案已複製'); }
+</script>
+</body>
+</html>
